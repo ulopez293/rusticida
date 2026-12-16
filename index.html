@@ -9,7 +9,10 @@
 <meta property="og:title" content="Rusticida">
 <meta property="og:description" content="Antimalware para Windows escrito en Rust que explica cada detección.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23b23c0b'/%3E%3Cpath d='M3 11h10M3 11V8m4 3V5m6 6V3' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://ulopez293.github.io/rusticida/og.png">
+<meta property="og:url" content="https://ulopez293.github.io/rusticida/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
 :root {
   --ground: #e6eae9; --panel: #f4f6f5; --ink: #16201f; --soft: #4b5a58; --line: #b9c3c1;
@@ -38,8 +41,8 @@ code { font-family: var(--mono); font-size: .9em; }
 pre { margin: 0; padding: 1rem 1.1rem; background: var(--panel); border: 1px solid var(--line);
   overflow-x: auto; font: .9rem/1.65 var(--mono); }
 
-header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-items: baseline; padding-block: 1.2rem; }
-header b { font: 600 1.3rem var(--display); margin-right: auto; }
+header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-items: center; padding-block: 1.2rem; }
+header b { font: 600 1.5rem var(--display); margin-right: auto; display: flex; align-items: center; gap: .6rem; }
 header a { color: var(--ink); }
 
 .hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem); display: grid; gap: 2.5rem;
@@ -101,7 +104,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var
 <body>
 <header>
   <div class="wrap">
-    <b>Rusticida</b>
+    <b><img src="logo.svg" alt="" width="40" height="40">Rusticida</b>
     <a href="#puntuacion">Cómo decide</a>
     <a href="#uso">Uso</a>
     <a href="#limites">Límites</a>
