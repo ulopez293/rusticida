@@ -89,6 +89,10 @@ section { padding-block: clamp(4.5rem, 9vw, 8rem); }
 /* Tapa la parte de la escala que esa capa no puede alcanzar. */
 .reach .track b { position: absolute; inset: 0; background: var(--line); }
 
+.checks { padding-top: 0; }
+.layers code { font: 600 1rem var(--mono); overflow-wrap: anywhere; }
+.layers p code { color: var(--ink); font-size: .95em; }
+
 .band { background: var(--band); color: var(--band-ink); }
 .band .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
 .band p { margin-top: 1.2rem; font-size: 1.1rem; max-width: 52ch; }

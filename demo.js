@@ -15,6 +15,11 @@ const REPORTS = {
     why: 'Destruye copias de seguridad y opciones de recuperación, algo típico del ransomware.',
     action: 'Lo aísla en cuarentena, si la tienes activada.',
   },
+  js: {
+    score: 60, level: 'mid', verdict: 'Sospechoso', rule: 'Code_Executes_Encoded_Text',
+    why: 'Descifra un texto oculto y lo ejecuta como código.',
+    action: 'Te avisa y lo deja en su sitio: conviene leerlo antes de usarlo.',
+  },
   jpg: {
     score: 0, level: 'low', verdict: 'Limpio', rule: 'Sin indicios',
     why: 'Es una imagen normal. No coincide con ninguna firma ni regla.',

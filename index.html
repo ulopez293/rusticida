@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rusticida: antimalware para Windows en Rust</title>
-<meta name="description" content="Analizador antimalware para Windows, escrito en Rust. Firmas, reglas YARA, heurística y vigilancia en segundo plano.">
+<meta name="description" content="Analizador antimalware para Windows, escrito en Rust. Analiza ficheros, procesos, navegadores y Docker, y explica cada detección.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Rusticida">
 <meta property="og:description" content="Antimalware para Windows escrito en Rust que explica cada detección.">
@@ -23,6 +23,7 @@
     <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
     <nav aria-label="Secciones">
       <a href="#deteccion">Detección</a>
+      <a href="#equipo">Tu equipo</a>
       <a href="#proteccion">Protección</a>
       <a href="#ordenes">Órdenes</a>
       <a href="#limites">Límites</a>
@@ -43,6 +44,7 @@
         <button type="button" data-f="pdf" aria-pressed="true">factura.pdf</button>
         <button type="button" data-f="ps1" aria-pressed="false">instalar.ps1</button>
         <button type="button" data-f="bat" aria-pressed="false">limpieza.bat</button>
+        <button type="button" data-f="js" aria-pressed="false">paquete.js</button>
         <button type="button" data-f="jpg" aria-pressed="false">vacaciones.jpg</button>
       </div>
       <div class="report mid" id="report" aria-live="polite">
@@ -76,13 +78,42 @@
       </article>
       <article>
         <h3>Heurística</h3>
-        <p>Examina el propio ejecutable: código cifrado, inyección en otros procesos, nombres engañosos. Puede señalar malware que nadie ha catalogado.</p>
+        <p>Examina ejecutables y código fuente: partes cifradas, nombres engañosos, caracteres invisibles. Puede señalar malware que nadie ha catalogado.</p>
         <div class="reach"><div class="track"><i></i><i></i><i></i><b style="left:70%"></b></div><span>Hasta 70</span></div>
       </article>
       <article>
         <h3>Comportamiento</h3>
-        <p>Mientras vigila tus carpetas, detecta si se cifran muchos ficheros en pocos segundos, como hace el ransomware.</p>
-        <div class="reach"><span>No puntúa: lanza una alerta</span></div>
+        <p>Observa lo que hacen los programas abiertos. Un indicio suelto pesa poco; varios juntos delatan a un troyano de control remoto.</p>
+        <div class="reach"><div class="track"><i></i><i></i><i></i></div><span>Hasta 100, al sumar indicios</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="equipo" class="wrap checks">
+    <div class="intro">
+      <h2>También mira más allá de los ficheros</h2>
+      <p>Muchos ataques no dejan un virus en el disco. Estas revisiones buscan sus huellas en lo que está abierto y en cómo está configurado tu equipo.</p>
+    </div>
+    <div class="layers">
+      <article>
+        <h3>Control remoto</h3>
+        <p>Programas ocultos en la memoria de otros, consolas abiertas a distancia, falsos procesos de Windows y documentos que lanzan PowerShell.</p>
+        <code>rusticida hunt</code>
+      </article>
+      <article>
+        <h3>Navegadores</h3>
+        <p>Extensiones instaladas por otros programas, tráfico desviado, certificados añadidos y navegadores modificados.</p>
+        <code>rusticida browser</code>
+      </article>
+      <article>
+        <h3>Código con trampa</h3>
+        <p>Texto cifrado que acaba en <code>eval</code>, caracteres invisibles y código que no es lo que parece al leerlo.</p>
+        <code>rusticida scan</code>
+      </article>
+      <article>
+        <h3>Docker</h3>
+        <p>Contenedores con demasiado poder sobre tu equipo, mineros de criptomonedas y el acceso remoto abierto.</p>
+        <code>rusticida docker</code>
       </article>
     </div>
   </section>
@@ -91,8 +122,9 @@
     <div class="wrap">
       <div>
         <h2>Vigila mientras trabajas</h2>
-        <p>Arranca al iniciar sesión, sin ventanas y sin permisos de administrador. Analiza lo que llega a Descargas, Escritorio, Documentos e Inicio, y te avisa con una notificación.</p>
+        <p>Arranca al iniciar sesión, sin ventanas y sin permisos de administrador. Analiza lo que llega a Descargas, Escritorio, Documentos e Inicio, revisa los programas abiertos cada tres segundos y te avisa si muchos ficheros se cifran de golpe.</p>
         <p>Si activas la cuarentena, aísla lo malicioso. Puedes recuperar cualquier fichero cuando quieras.</p>
+        <p>Tus ficheros no salen del equipo: solo se conecta para descargar firmas y versiones nuevas.</p>
       </div>
       <figure>
         <div class="toast">
@@ -115,6 +147,9 @@
       <pre tabindex="0" aria-label="Ejemplo de uso"><code><span># Analizar una carpeta</span>
 rusticida scan $HOME\Downloads
 
+<span># Buscar programas de control remoto</span>
+rusticida hunt
+
 <span># Activar la protección permanente</span>
 rusticida protect enable --quarantine
 
@@ -125,8 +160,11 @@ rusticida protect status</code></pre>
         <div><dt>watch</dt><dd>Vigila carpetas mientras la terminal está abierta</dd></div>
         <div><dt>protect</dt><dd>Activa, detiene o consulta la protección permanente</dd></div>
         <div><dt>system</dt><dd>Analiza procesos activos, servicios y programas de inicio</dd></div>
+        <div><dt>hunt</dt><dd>Busca control remoto y código oculto en memoria</dd></div>
+        <div><dt>browser</dt><dd>Revisa extensiones y desvíos de tráfico</dd></div>
+        <div><dt>docker</dt><dd>Busca contenedores peligrosos y mineros</dd></div>
         <div><dt>audit</dt><dd>Busca configuraciones inseguras de Windows</dd></div>
-        <div><dt>update</dt><dd>Descarga las últimas firmas</dd></div>
+        <div><dt>update</dt><dd>Descarga las últimas firmas y busca versiones nuevas</dd></div>
         <div><dt>quarantine</dt><dd>Lista, restaura o borra los ficheros aislados</dd></div>
       </dl>
     </div>
@@ -136,13 +174,15 @@ rusticida protect status</code></pre>
     <div class="intro">
       <h2>Lo que no hace</h2>
       <p>Es un proyecto joven, pensado para complementar a Microsoft Defender y no para sustituirlo.</p>
-      <p class="figure"><b>0 de 124.893</b> ficheros de Windows y de programas instalados salieron como maliciosos en una prueba de falsos positivos. Señaló 4 como sospechosos.</p>
+      <p class="figure"><b>0 de 309.279</b> ficheros de Windows y de programas instalados salieron como maliciosos en una prueba de falsos positivos. Señaló 19 como sospechosos.</p>
     </div>
     <ul>
       <li>No garantiza detectar ataques de día cero ni encuentra vulnerabilidades desconocidas.</li>
       <li>Avisa justo después de que se escriba un fichero, pero no impide abrirlo.</li>
       <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección.</li>
-      <li>No analiza la memoria, ni RAR, 7z o macros comprimidas de Office.</li>
+      <li>Los procesos que duran menos de tres segundos pueden escapar, y no ve los de administrador.</li>
+      <li>No ve el robo de contraseñas del navegador mientras ocurre.</li>
+      <li>No analiza RAR, 7z ni macros comprimidas de Office.</li>
       <li>Un malware con tus mismos permisos podría detener la protección.</li>
     </ul>
   </section>
