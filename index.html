@@ -13,196 +13,147 @@
 <meta property="og:url" content="https://ulopez293.github.io/rusticida/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<style>
-:root {
-  --ground: #e6eae9; --panel: #f4f6f5; --ink: #16201f; --soft: #4b5a58; --line: #b9c3c1;
-  --oxide: #ab390a; --on-oxide: #fff; --amber: #8a5a00; --patina: #22695c;
-  --display: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
-  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --mono: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #121918; --panel: #1b2423; --ink: #e4eae8; --soft: #a3b1ae; --line: #3a4745;
-    --oxide: #f07a43; --on-oxide: #1a0c05; --amber: #e0ae4a; --patina: #6cc0ae;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
-.wrap { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2.5rem); }
-a { color: var(--oxide); text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--patina); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; }
-h3 { font-size: 1.25rem; font-weight: 600; }
-p { margin: 0; max-width: 62ch; }
-code { font-family: var(--mono); font-size: .9em; }
-pre { margin: 0; padding: 1rem 1.1rem; background: var(--panel); border: 1px solid var(--line);
-  overflow-x: auto; font: .9rem/1.65 var(--mono); }
-
-header .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; align-items: center; padding-block: 1.2rem; }
-header b { font: 600 1.5rem var(--display); margin-right: auto; display: flex; align-items: center; gap: .6rem; }
-header a { color: var(--ink); }
-
-.hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem); display: grid; gap: 2.5rem;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
-.hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.015em; }
-.hero p { margin-top: 1.3rem; font-size: 1.15rem; color: var(--soft); }
-.actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; }
-.button { background: var(--oxide); color: var(--on-oxide); padding: .7rem 1.2rem; text-decoration: none; font-weight: 600; }
-.button:hover { filter: brightness(1.1); }
-
-.report { border: 1px solid var(--line); border-top: 6px solid var(--amber); background: var(--panel); }
-.report > * { padding: 1rem 1.2rem; }
-.report > * + * { border-top: 1px solid var(--line); }
-.report .name { font: .95rem/1.5 var(--mono); overflow-wrap: anywhere; }
-.report .verdict { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-  font: 600 1.5rem var(--display); color: var(--amber); }
-.report .verdict span { font-variant-numeric: tabular-nums; }
-.report ul { margin: 0; list-style: none; display: grid; gap: .8rem; }
-.report li b { display: block; font: 600 .9rem var(--mono); }
-.report li { font-size: .97rem; }
-.report .foot { color: var(--soft); font-size: .88rem; }
-
-section { border-top: 1px solid var(--line); padding-block: clamp(3rem, 7vw, 5rem); }
-.lead { margin-top: .9rem; color: var(--soft); }
-
-.scale { margin-top: 2.4rem; }
-.bar { display: grid; grid-template-columns: 40fr 40fr 20fr; font: 600 1rem var(--display); }
-.bar div { padding: .6rem .7rem; color: #fff; min-width: 0; }
-.bar div:nth-child(1) { background: #22695c; }
-.bar div:nth-child(2) { background: #8a5a00; }
-.bar div:nth-child(3) { background: #ab390a; }
-.ticks { display: grid; grid-template-columns: 40fr 40fr 20fr; font: .85rem var(--mono); color: var(--soft); padding-top: .35rem; }
-.ticks span:last-child { display: flex; justify-content: space-between; }
-.examples { margin: 2rem 0 0; }
-.examples div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--line); }
-.examples dt { font: 600 1.35rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
-.examples dd { margin: 0; }
-.mid { color: var(--amber); } .high { color: var(--oxide); }
-
-.layers { margin-top: 2.2rem; display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }
-.layers p { margin-top: .4rem; color: var(--soft); }
-
-.steps { display: grid; gap: 2rem; margin-top: 2.2rem; }
-.steps p { margin: .4rem 0 .9rem; color: var(--soft); }
-.table { overflow-x: auto; margin-top: 2.5rem; }
-table { border-collapse: collapse; width: 100%; }
-td, th { text-align: left; padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font: 600 1rem var(--display); }
-td:first-child { white-space: nowrap; }
-
-.limits ul { margin: 1.8rem 0 0; padding-left: 1.1rem; display: grid; gap: .8rem; max-width: 66ch; }
-.limits li::marker { color: var(--oxide); }
-footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--soft); }
-@media (max-width: 52rem) { .hero { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 30rem) { .bar div { font-size: .85rem; padding-inline: .4rem; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
   <div class="wrap">
-    <b><img src="logo.svg" alt="" width="40" height="40">Rusticida</b>
-    <a href="#puntuacion">Cómo decide</a>
-    <a href="#uso">Uso</a>
-    <a href="#limites">Límites</a>
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
+    <nav aria-label="Secciones">
+      <a href="#deteccion">Detección</a>
+      <a href="#proteccion">Protección</a>
+      <a href="#ordenes">Órdenes</a>
+      <a href="#limites">Límites</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-    <div>
-      <h1>Un antimalware que te dice por qué</h1>
-      <p>Rusticida analiza tu Windows en busca de malware y muestra qué ha encontrado en cada fichero, cuánto pesa cada indicio y qué ha hecho con él. Está escrito en Rust.</p>
-      <div class="actions">
-        <a class="button" href="#puntuacion">Ver cómo decide</a>
-        <a href="#limites">Qué no hace</a>
+<main id="contenido">
+  <div class="wrap hero">
+    <h1>Un antimalware que te dice por qué</h1>
+    <p>Rusticida analiza tu Windows y te enseña qué ha encontrado en cada fichero, cuánto pesa cada indicio y qué ha hecho con él. Está escrito en Rust y en pleno desarrollo.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="bench">
+      <div class="files" role="group" aria-label="Elige un fichero de ejemplo">
+        <p>Elige un fichero de ejemplo</p>
+        <button type="button" data-f="pdf" aria-pressed="true">factura.pdf</button>
+        <button type="button" data-f="ps1" aria-pressed="false">instalar.ps1</button>
+        <button type="button" data-f="bat" aria-pressed="false">limpieza.bat</button>
+        <button type="button" data-f="jpg" aria-pressed="false">vacaciones.jpg</button>
       </div>
-    </div>
-    <div class="report" role="group" aria-label="Ejemplo de informe">
-      <div class="name">Descargas\factura.pdf</div>
-      <div class="verdict">Sospechoso <span>50/100</span></div>
-      <ul>
-        <li><b>PE.ExtensionFalsa +50</b>Es un programa ejecutable, pero se presenta como .pdf</li>
-      </ul>
-      <div class="foot">Solo avisa: los indicios heurísticos no bastan para aislar un fichero.</div>
+      <div class="report mid" id="report" aria-live="polite">
+        <div class="verdict"><strong id="verdict">Sospechoso</strong><span><b id="score">50</b>/100</span></div>
+        <p class="rule" id="rule">PE.ExtensionFalsa</p>
+        <p id="why">Es un programa ejecutable, pero se presenta como .pdf.</p>
+        <p class="action" id="action">Te avisa y lo deja en su sitio para que lo revises.</p>
+      </div>
+      <div class="scale" aria-hidden="true">
+        <div class="track"><i></i><i></i><i></i><span id="marker" style="left:50%"></span></div>
+        <div class="labels"><span>0 Limpio</span><span>40 Sospechoso</span><span>80 Malicioso</span></div>
+      </div>
     </div>
   </div>
 
-  <section id="puntuacion">
-    <h2>Cada indicio suma puntos</h2>
-    <p class="lead">A partir de 40 puntos un fichero es sospechoso y recibes un aviso. Con 80 es malicioso y, si lo has pedido, pasa a una cuarentena de la que puedes recuperarlo.</p>
-    <div class="scale" aria-hidden="true">
-      <div class="bar"><div>Limpio</div><div>Sospechoso</div><div>Malicioso</div></div>
-      <div class="ticks"><span>0</span><span>40</span><span><span>80</span><span>100</span></span></div>
+  <section id="deteccion" class="wrap">
+    <div class="intro">
+      <h2>No todos los indicios pesan igual</h2>
+      <p>Una muestra conocida basta para condenar un fichero. Un rasgo extraño, no: por eso la heurística tiene un tope y nunca aísla nada por sí sola.</p>
     </div>
-    <dl class="examples">
-      <div><dt class="mid">40</dt><dd>Un programa con doble extensión, como <code>factura.pdf.exe</code></dd></div>
-      <div><dt class="mid">60</dt><dd>Un script que descarga código de Internet y lo ejecuta en memoria</dd></div>
-      <div><dt class="high">80</dt><dd>Órdenes para borrar las copias de seguridad, típicas del ransomware</dd></div>
-      <div><dt class="high">100</dt><dd>Un fichero idéntico a una muestra de malware conocida</dd></div>
-    </dl>
-  </section>
-
-  <section>
-    <h2>Cuatro formas de detectar</h2>
     <div class="layers">
-      <div><h3>Hashes</h3><p>Reconoce muestras ya catalogadas. Con una clave gratuita de abuse.ch puede usar las más recientes de MalwareBazaar, una función aún en pruebas.</p></div>
-      <div><h3>Reglas YARA</h3><p>Unas 5.000 reglas de YARA Forge, más las propias, buscan familias de malware y técnicas de ataque. Se actualizan una vez al día.</p></div>
-      <div><h3>Heurística</h3><p>Examina el propio ejecutable: código cifrado, funciones para inyectarse en otros procesos o nombres engañosos. Puede señalar malware que nadie ha catalogado.</p></div>
-      <div><h3>Comportamiento</h3><p>Mientras vigila tus carpetas, avisa si se cifran muchos ficheros en pocos segundos, como hace el ransomware.</p></div>
+      <article>
+        <h3>Hashes</h3>
+        <p>Reconoce ficheros idénticos a muestras ya catalogadas. Con una clave gratuita de abuse.ch puede usar las de MalwareBazaar, una función aún en pruebas.</p>
+        <div class="reach"><div class="track"><i></i><i></i><i></i></div><span>Siempre 100</span></div>
+      </article>
+      <article>
+        <h3>Reglas YARA</h3>
+        <p>Unas 5.000 reglas de YARA Forge, más las propias, buscan familias de malware y técnicas de ataque. Se actualizan una vez al día.</p>
+        <div class="reach"><div class="track"><i></i><i></i><i></i></div><span>Hasta 100</span></div>
+      </article>
+      <article>
+        <h3>Heurística</h3>
+        <p>Examina el propio ejecutable: código cifrado, inyección en otros procesos, nombres engañosos. Puede señalar malware que nadie ha catalogado.</p>
+        <div class="reach"><div class="track"><i></i><i></i><i></i><b style="left:70%"></b></div><span>Hasta 70</span></div>
+      </article>
+      <article>
+        <h3>Comportamiento</h3>
+        <p>Mientras vigila tus carpetas, detecta si se cifran muchos ficheros en pocos segundos, como hace el ransomware.</p>
+        <div class="reach"><span>No puntúa: lanza una alerta</span></div>
+      </article>
     </div>
   </section>
 
-  <section id="uso">
-    <h2>Se maneja con pocas órdenes</h2>
-    <p class="lead">Rusticida está en desarrollo y todavía no hay una versión para descargar. Así se usa:</p>
-    <div class="steps">
+  <section id="proteccion" class="band">
+    <div class="wrap">
       <div>
-        <h3>Analizar una carpeta</h3>
-        <p>Sin la opción <code>--quarantine</code> no modifica ningún fichero.</p>
-        <pre tabindex="0"><code>rusticida scan $HOME\Downloads</code></pre>
+        <h2>Vigila mientras trabajas</h2>
+        <p>Arranca al iniciar sesión, sin ventanas y sin permisos de administrador. Analiza lo que llega a Descargas, Escritorio, Documentos e Inicio, y te avisa con una notificación.</p>
+        <p>Si activas la cuarentena, aísla lo malicioso. Puedes recuperar cualquier fichero cuando quieras.</p>
       </div>
-      <div>
-        <h3>Activar la protección permanente</h3>
-        <p>Vigila Descargas, Escritorio, Documentos e Inicio, y arranca al iniciar sesión. No necesita administrador.</p>
-        <pre tabindex="0"><code>rusticida protect enable --quarantine</code></pre>
-      </div>
-    </div>
-    <div class="table" tabindex="0" role="region" aria-label="Órdenes">
-      <table>
-        <thead><tr><th>Orden</th><th>Qué hace</th></tr></thead>
-        <tbody>
-          <tr><td><code>scan</code></td><td>Analiza ficheros y carpetas, incluido el interior de los ZIP</td></tr>
-          <tr><td><code>watch</code></td><td>Vigila carpetas mientras la terminal está abierta</td></tr>
-          <tr><td><code>protect</code></td><td>Activa, detiene o consulta la protección permanente</td></tr>
-          <tr><td><code>system</code></td><td>Analiza procesos activos, servicios y programas de inicio</td></tr>
-          <tr><td><code>audit</code></td><td>Busca configuraciones inseguras de Windows</td></tr>
-          <tr><td><code>update</code></td><td>Descarga ahora las últimas firmas</td></tr>
-          <tr><td><code>quarantine</code></td><td>Lista, restaura o borra los ficheros aislados</td></tr>
-        </tbody>
-      </table>
+      <figure>
+        <div class="toast">
+          <div class="app"><img src="logo.svg" alt="" width="18" height="18">Rusticida</div>
+          <strong>Fichero malicioso detectado</strong>
+          <span>limpieza.bat: Ransomware_Recovery_Sabotage</span>
+          <span>Aislado en cuarentena</span>
+        </div>
+        <figcaption>Ejemplo de aviso</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="limites" class="limits">
-    <h2>Lo que no hace</h2>
-    <p class="lead">Rusticida es un proyecto joven. Está pensado para complementar a Microsoft Defender, no para sustituirlo.</p>
+  <section id="ordenes" class="wrap">
+    <div class="intro">
+      <h2>Se maneja con pocas órdenes</h2>
+      <p>Todavía no hay una versión para descargar. Así se usa desde la terminal de Windows.</p>
+    </div>
+    <div class="commands">
+      <pre tabindex="0" aria-label="Ejemplo de uso"><code><span># Analizar una carpeta</span>
+rusticida scan $HOME\Downloads
+
+<span># Activar la protección permanente</span>
+rusticida protect enable --quarantine
+
+<span># Ver si funciona y los últimos avisos</span>
+rusticida protect status</code></pre>
+      <dl>
+        <div><dt>scan</dt><dd>Analiza ficheros y carpetas, incluido el interior de los ZIP</dd></div>
+        <div><dt>watch</dt><dd>Vigila carpetas mientras la terminal está abierta</dd></div>
+        <div><dt>protect</dt><dd>Activa, detiene o consulta la protección permanente</dd></div>
+        <div><dt>system</dt><dd>Analiza procesos activos, servicios y programas de inicio</dd></div>
+        <div><dt>audit</dt><dd>Busca configuraciones inseguras de Windows</dd></div>
+        <div><dt>update</dt><dd>Descarga las últimas firmas</dd></div>
+        <div><dt>quarantine</dt><dd>Lista, restaura o borra los ficheros aislados</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="limites" class="wrap limits">
+    <div class="intro">
+      <h2>Lo que no hace</h2>
+      <p>Es un proyecto joven, pensado para complementar a Microsoft Defender y no para sustituirlo.</p>
+      <p class="figure"><b>0 de 124.893</b> ficheros de Windows y de programas instalados salieron como maliciosos en una prueba de falsos positivos. Señaló 4 como sospechosos.</p>
+    </div>
     <ul>
       <li>No garantiza detectar ataques de día cero ni encuentra vulnerabilidades desconocidas.</li>
       <li>Avisa justo después de que se escriba un fichero, pero no impide abrirlo.</li>
-      <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección que ofrecerte.</li>
+      <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección.</li>
       <li>No analiza la memoria, ni RAR, 7z o macros comprimidas de Office.</li>
       <li>Un malware con tus mismos permisos podría detener la protección.</li>
     </ul>
-    <p class="lead">En una prueba con 124.893 ficheros de Windows y de programas instalados no marcó ninguno como malicioso y señaló 4 como sospechosos.</p>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">¿Tienes una pregunta o una idea? <a href="https://github.com/ulopez293/rusticida/issues">Cuéntala en GitHub</a>.</div>
+  <div class="wrap">
+    <span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span>
+    <span>¿Tienes una pregunta o una idea? <a href="https://github.com/ulopez293/rusticida/issues">Cuéntala en GitHub</a></span>
+  </div>
 </footer>
+<script src="demo.js"></script>
 </body>
 </html>
