@@ -124,6 +124,7 @@
       <div class="intro">
         <h2>Vigila mientras trabajas</h2>
         <p>Arranca al iniciar sesión y se queda en un icono junto al reloj. Si algo cierra la protección, se reactiva sola.</p>
+        <p>En Ajustes puedes activar la protección reforzada: un servicio que vigila también los programas de administrador.</p>
       </div>
       <div class="flow">
         <ol>
@@ -145,7 +146,7 @@
         <article class="wide"><h3>Control remoto</h3><p>Programas ocultos en la memoria de otros, consolas abiertas a distancia, falsos procesos de Windows y documentos que lanzan PowerShell.</p></article>
         <article><h3>Ransomware</h3><p>Avisa si muchos ficheros se cifran de golpe.</p></article>
         <article><h3>Navegadores</h3><p>Extensiones impuestas, tráfico desviado y programas que abren tus contraseñas guardadas.</p></article>
-        <article><h3>Office y comprimidos</h3><p>Macros que se ejecutan solas, también dentro de ZIP, RAR o 7z.</p></article>
+        <article><h3>Office y comprimidos</h3><p>Macros que se ejecutan solas, también dentro de ZIP, RAR o 7z, con contraseña conocida o en varias partes.</p></article>
         <article><h3>Código con trampa</h3><p>Texto cifrado que acaba en <code>eval</code> y caracteres invisibles.</p></article>
         <article class="wide"><h3>Docker</h3><p>Contenedores con demasiado poder sobre tu equipo, mineros de criptomonedas y el acceso remoto abierto.</p></article>
       </div>
@@ -234,11 +235,11 @@ rusticida protect status</code></pre>
       <li>No garantiza detectar ataques de día cero ni encuentra vulnerabilidades desconocidas.</li>
       <li>Avisa justo después de que se escriba un fichero o se abra un programa, pero no lo impide.</li>
       <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección.</li>
-      <li>No ve los programas abiertos como administrador, y uno que dure centésimas de segundo puede escapar.</li>
-      <li>Si un programa lee tus contraseñas del navegador en un instante, puede pasar sin aviso.</li>
-      <li>No abre archivos con contraseña ni RAR repartidos en varias partes. Te dice cuáles no pudo revisar.</li>
+      <li>Para ver los programas de administrador y los que duran un instante hay que activar la protección reforzada, que pide permiso una vez.</li>
+      <li>Sin la protección reforzada, un programa que lee tus contraseñas del navegador en un instante puede pasar sin aviso.</li>
+      <li>Si un archivo lleva contraseña, prueba las más habituales. Si no es ninguna, te la pide: sin ella no puede ver qué hay dentro.</li>
       <li>En Android no puede mirar dentro de otras aplicaciones mientras funcionan, y desinstalar siempre lo confirmas tú. Solo se ha probado en un emulador.</li>
-      <li>Un malware con tus mismos permisos podría cerrarla en Windows. Se reactiva sola, salvo que cierre también el icono.</li>
+      <li>Un malware con permisos de administrador puede apagar la protección en Windows, también la reforzada.</li>
     </ul>
   </section>
 </main>
