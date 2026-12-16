@@ -2,5 +2,8 @@
 
 # Rusticida
 
-Página web de Rusticida, un antimalware para Windows escrito en Rust y aún en
-desarrollo: <https://ulopez293.github.io/rusticida/>
+Antimalware para Windows escrito en Rust, en fase beta.
+
+- [Descargar](https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe)
+- [Página web](https://ulopez293.github.io/rusticida/)
+- [Versiones](https://github.com/ulopez293/rusticida/releases)

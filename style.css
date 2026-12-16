@@ -46,6 +46,19 @@ nav a:hover { color: var(--ink); text-decoration: underline; }
 .hero { padding-block: clamp(2.5rem, 5.5vw, 4.75rem) clamp(2rem, 3.5vw, 3rem); }
 .hero p { text-wrap: pretty; margin-top: 1.4rem; max-width: 62ch; font-size: 1.15rem; color: var(--soft); }
 
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+.get p { margin: 0; font-size: 1rem; }
+.button { background: var(--band); color: var(--band-ink); font-weight: 650; font-size: 1.15rem; text-decoration: none;
+  padding: .95rem 1.7rem; border-radius: 8px; }
+.button:hover { filter: brightness(1.12); }
+
+.window img { display: block; width: 100%; height: auto; margin-top: clamp(2rem, 4vw, 3.25rem); border: 1px solid var(--line);
+  border-radius: 10px; }
+.install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 1rem 2.5rem; margin-top: 2.5rem; }
+.install ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .6rem; color: var(--soft); }
+.install b, .install a { color: var(--ink); }
+.window + section { padding-top: 0; }
+
 /* Demostración */
 .track { position: relative; display: grid; grid-template-columns: 40fr 40fr 20fr; gap: 3px; }
 .track i { height: 10px; background: var(--low); }
@@ -126,7 +139,7 @@ footer .brand { color: var(--ink); }
 
 @media (max-width: 56rem) {
   .intro, .band .wrap, .commands, .limits { grid-template-columns: minmax(0, 1fr); }
-  .layers article { grid-template-columns: minmax(0, 1fr); }
+  .layers article, .install { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 42rem) {
   .bench { grid-template-columns: minmax(0, 1fr); }

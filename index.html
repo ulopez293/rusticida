@@ -22,10 +22,10 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
     <nav aria-label="Secciones">
+      <a href="#ventana">Programa</a>
       <a href="#deteccion">Detección</a>
       <a href="#equipo">Tu equipo</a>
       <a href="#proteccion">Protección</a>
-      <a href="#ordenes">Órdenes</a>
       <a href="#limites">Límites</a>
     </nav>
   </div>
@@ -34,7 +34,11 @@
 <main id="contenido">
   <div class="wrap hero">
     <h1>Un antimalware que te dice por qué</h1>
-    <p>Rusticida analiza tu Windows y te enseña qué ha encontrado en cada fichero, cuánto pesa cada indicio y qué ha hecho con él. Está escrito en Rust y en pleno desarrollo.</p>
+    <p>Rusticida analiza tu Windows y te enseña qué ha encontrado en cada fichero, cuánto pesa cada indicio y qué ha hecho con él. Está escrito en Rust y en fase beta.</p>
+    <div class="get">
+      <a class="button" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe">Descargar para Windows</a>
+      <p>Beta gratuita, 23 MB. Probada en Windows 11 de 64 bits.<br><a href="#instalar">Cómo instalarla</a></p>
+    </div>
   </div>
 
   <div class="wrap">
@@ -59,6 +63,22 @@
       </div>
     </div>
   </div>
+
+  <section id="ventana" class="wrap window">
+    <div class="intro">
+      <h2>Sabes cómo estás de un vistazo</h2>
+      <p>Verde si estás protegido, naranja si algo necesita tu atención. Al cerrar la ventana queda un icono junto al reloj y la protección sigue.</p>
+    </div>
+    <img src="ventana.png" width="1080" height="720" loading="lazy" alt="Panel de Rusticida con el mensaje Estás protegido, el último análisis, la cuarentena, las firmas y la actividad reciente.">
+    <div class="install" id="instalar">
+      <h3>Cómo instalarla</h3>
+      <ol>
+        <li>Descarga <a href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe">Rusticida.exe</a> y ábrelo. No pide permisos de administrador.</li>
+        <li>Windows mostrará un aviso azul, porque el instalador aún no tiene certificado. Pulsa <b>Más información</b> y <b>Ejecutar de todas formas</b>.</li>
+        <li>Deja Microsoft Defender activado: Rusticida lo complementa.</li>
+      </ol>
+    </div>
+  </section>
 
   <section id="deteccion" class="wrap">
     <div class="intro">
@@ -140,11 +160,13 @@
 
   <section id="ordenes" class="wrap">
     <div class="intro">
-      <h2>Se maneja con pocas órdenes</h2>
-      <p>Todavía no hay una versión para descargar. Así se usa desde la terminal de Windows.</p>
+      <h2>También desde la terminal</h2>
+      <p>Todo lo que hace la ventana se puede automatizar con órdenes. Están en la carpeta de instalación.</p>
     </div>
     <div class="commands">
-      <pre tabindex="0" aria-label="Ejemplo de uso"><code><span># Analizar una carpeta</span>
+      <pre tabindex="0" aria-label="Ejemplo de uso"><code>cd $env:LOCALAPPDATA\Programs\Rusticida
+
+<span># Analizar una carpeta</span>
 rusticida scan $HOME\Downloads
 
 <span># Buscar programas de control remoto</span>
