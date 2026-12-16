@@ -14,19 +14,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1615" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
-    <nav aria-label="Secciones">
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menú</button>
+    <nav id="nav" aria-label="Secciones">
       <a href="#ventana">Programa</a>
       <a href="#deteccion">Detección</a>
       <a href="#equipo">Tu equipo</a>
       <a href="#proteccion">Protección</a>
       <a href="#limites">Límites</a>
+      <a class="nav-get" href="#instalar">Instalar</a>
     </nav>
   </div>
 </header>
@@ -37,7 +42,8 @@
     <p>Rusticida analiza tu Windows y te enseña qué ha encontrado en cada fichero, cuánto pesa cada indicio y qué ha hecho con él. Está escrito en Rust y en fase beta.</p>
     <div class="get">
       <a class="button" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe">Descargar para Windows</a>
-      <p>Beta gratuita, 23 MB. Probada en Windows 11 de 64 bits.<br><a href="#instalar">Cómo instalarla</a></p>
+      <button class="button" id="share" type="button" hidden>Enviar el enlace a tu PC</button>
+      <p id="get-note">Beta gratuita, 23 MB. Probada en Windows 11 de 64 bits.<br><a href="#instalar">Cómo instalarla</a></p>
     </div>
   </div>
 
@@ -69,7 +75,10 @@
       <h2>Sabes cómo estás de un vistazo</h2>
       <p>Verde si estás protegido, naranja si algo necesita tu atención. Al cerrar la ventana queda un icono junto al reloj y la protección sigue.</p>
     </div>
-    <img src="ventana.png" width="1080" height="720" loading="lazy" alt="Panel de Rusticida con el mensaje Estás protegido, el último análisis, la cuarentena, las firmas y la actividad reciente.">
+    <picture>
+      <source media="(max-width: 46rem)" srcset="ventana-movil.png" width="590" height="478">
+      <img src="ventana.png" width="1080" height="720" loading="lazy" alt="Panel de Rusticida con el mensaje Estás protegido, el último análisis, la cuarentena, las firmas y la actividad reciente.">
+    </picture>
     <div class="install" id="instalar">
       <h3>Cómo instalarla</h3>
       <ol>

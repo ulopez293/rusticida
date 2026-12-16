@@ -37,3 +37,58 @@ buttons.forEach((button) => button.addEventListener('click', () => {
   $('report').className = `report ${r.level}`;
   $('marker').style.left = `${r.score}%`;
 }));
+
+// ---------- Menú ----------
+const menu = $('menu');
+const nav = $('nav');
+
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) toggleMenu(false); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.top')) toggleMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+
+// Señala en el menú la sección que se está leyendo.
+const links = [...nav.querySelectorAll('a:not(.nav-get)')];
+const seen = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    const link = links.find((a) => a.hash === `#${target.id}`);
+    if (isIntersecting) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}, { rootMargin: '-35% 0px -64% 0px' });
+links.forEach((a) => seen.observe(document.querySelector(a.hash)));
+
+// ---------- Descarga desde un teléfono ----------
+// Ahí el instalador no sirve: lo útil es mandarse el enlace al ordenador.
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+  const share = $('share');
+  const download = document.querySelector('.get a.button');
+  const note = $('get-note');
+  share.hidden = false;
+  download.classList.add('second');
+  share.after(download);
+  note.firstChild.textContent = 'Rusticida es para Windows: ábrela desde tu ordenador. Beta gratuita.';
+  share.addEventListener('click', async () => {
+    const url = 'https://ulopez293.github.io/rusticida/';
+    try {
+      if (navigator.share) await navigator.share({ title: 'Rusticida', url });
+      else {
+        await navigator.clipboard.writeText(url);
+        share.textContent = 'Enlace copiado';
+      }
+    } catch (e) {
+      // Cerrar el menú de compartir no es un fallo.
+      if (e.name !== 'AbortError') share.textContent = 'ulopez293.github.io/rusticida';
+    }
+  });
+}
