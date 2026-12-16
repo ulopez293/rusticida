@@ -73,7 +73,7 @@ if (/Android/i.test(navigator.userAgent)) {
   $('apk').classList.remove('second');
   $('exe').classList.add('second');
   $('exe').before($('apk'));
-  $('get-note').innerHTML = 'Beta gratuita, 1 MB. Para Android 8 o posterior.<br><a href="#android">Cómo instalarla</a>';
+  $('get-note').innerHTML = 'Beta gratuita, 1 MB. Para Android 8 o posterior. <a href="#instalar">Cómo instalarla</a>';
 } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
   // Ahí no se puede instalar: lo útil es mandarse el enlace al ordenador.
   const share = $('share');
