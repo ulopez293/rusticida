@@ -69,15 +69,20 @@ const seen = new IntersectionObserver((entries) => {
 links.forEach((a) => seen.observe(document.querySelector(a.hash)));
 
 // ---------- Descarga desde un teléfono ----------
-// Ahí el instalador no sirve: lo útil es mandarse el enlace al ordenador.
-if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+if (/Android/i.test(navigator.userAgent)) {
+  $('apk').classList.remove('second');
+  $('exe').classList.add('second');
+  $('exe').before($('apk'));
+  $('get-note').innerHTML = 'Beta gratuita, 1 MB. Para Android 8 o posterior.<br><a href="#android">Cómo instalarla</a>';
+} else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+  // Ahí no se puede instalar: lo útil es mandarse el enlace al ordenador.
   const share = $('share');
-  const download = document.querySelector('.get a.button');
+  const download = $('exe');
   const note = $('get-note');
   share.hidden = false;
   download.classList.add('second');
-  share.after(download);
-  note.firstChild.textContent = 'Rusticida es para Windows: ábrela desde tu ordenador. Beta gratuita.';
+  share.after(download, $('apk'));
+  note.firstChild.textContent = 'Rusticida es para Windows y Android: ábrela desde tu ordenador. Beta gratuita.';
   share.addEventListener('click', async () => {
     const url = 'https://ulopez293.github.io/rusticida/';
     try {

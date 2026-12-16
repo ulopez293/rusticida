@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rusticida: antimalware para Windows en Rust</title>
-<meta name="description" content="Analizador antimalware para Windows, escrito en Rust. Analiza ficheros, procesos, navegadores y Docker, y explica cada detección.">
+<title>Rusticida: antimalware para Windows y Android</title>
+<meta name="description" content="Antimalware para Windows, escrito en Rust, y para Android. Analiza ficheros, procesos, navegadores y aplicaciones, y explica cada detección.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Rusticida">
-<meta property="og:description" content="Antimalware para Windows escrito en Rust que explica cada detección.">
+<meta property="og:description" content="Antimalware para Windows y Android que explica cada detección.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ulopez293.github.io/rusticida/og.png">
 <meta property="og:url" content="https://ulopez293.github.io/rusticida/">
@@ -27,6 +27,7 @@
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menú</button>
     <nav id="nav" aria-label="Secciones">
       <a href="#ventana">Programa</a>
+      <a href="#android">Android</a>
       <a href="#deteccion">Detección</a>
       <a href="#equipo">Tu equipo</a>
       <a href="#proteccion">Protección</a>
@@ -41,9 +42,10 @@
     <h1>Un antimalware que te dice por qué</h1>
     <p>Rusticida analiza tu Windows y te enseña qué ha encontrado en cada fichero, cuánto pesa cada indicio y qué ha hecho con él. Está escrito en Rust y en fase beta.</p>
     <div class="get">
-      <a class="button" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe">Descargar para Windows</a>
+      <a class="button" id="exe" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe">Descargar para Windows</a>
+      <a class="button second" id="apk" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.apk">Descargar para Android</a>
       <button class="button" id="share" type="button" hidden>Enviar el enlace a tu PC</button>
-      <p id="get-note">Beta gratuita, 23 MB. Probada en Windows 11 de 64 bits.<br><a href="#instalar">Cómo instalarla</a></p>
+      <p id="get-note">Beta gratuita, 25 MB. Probada en Windows 11 de 64 bits.<br><a href="#instalar">Cómo instalarla</a></p>
     </div>
   </div>
 
@@ -89,6 +91,27 @@
     </div>
   </section>
 
+  <section id="android" class="wrap phone">
+    <div>
+      <h2>Y en tu Android</h2>
+      <p>Revisa cada aplicación en cuanto la instalas y te dice qué poderes tiene. Reconoce 118 familias de aplicaciones espía, las que alguien instala en tu teléfono para vigilarte.</p>
+      <ul>
+        <li>Señala combinaciones típicas de los troyanos bancarios, como ver la pantalla, tocar por ti y leer tus SMS.</li>
+        <li>Comprueba un APK antes de que lo instales.</li>
+        <li>Revisa el bloqueo, los parches y otros ajustes del teléfono.</li>
+        <li>No tiene permiso para conectarse a Internet: la lista de tus aplicaciones no sale de ahí.</li>
+      </ul>
+      <h3>Cómo instalarla</h3>
+      <ol>
+        <li>Desde el teléfono, descarga <a href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.apk">Rusticida.apk</a>. Pesa 1 MB y necesita Android 8 o posterior.</li>
+        <li>Al abrirla, Android te pedirá permiso para instalar desde el navegador, porque aún no está en Google Play. Puedes retirarlo después.</li>
+        <li>Deja Play Protect activado. Para actualizarla, descarga aquí la versión nueva.</li>
+      </ol>
+      <p class="credit">Lista de aplicaciones espía de <a href="https://github.com/AssoEchap/stalkerware-indicators">Echap</a>, con licencia CC BY 4.0.</p>
+    </div>
+    <img src="android.png" width="720" height="1260" loading="lazy" alt="Rusticida en Android marca como peligrosa una aplicación que se hace llamar Actualización del sistema, explica los motivos y ofrece desinstalarla.">
+  </section>
+
   <section id="deteccion" class="wrap">
     <div class="intro">
       <h2>No todos los indicios pesan igual</h2>
@@ -131,8 +154,13 @@
       </article>
       <article>
         <h3>Navegadores</h3>
-        <p>Extensiones instaladas por otros programas, tráfico desviado, certificados añadidos y navegadores modificados.</p>
+        <p>Extensiones instaladas por otros programas, tráfico desviado y programas que abren tus contraseñas guardadas.</p>
         <code>rusticida browser</code>
+      </article>
+      <article>
+        <h3>Documentos de Office</h3>
+        <p>Macros que se ejecutan solas al abrir el documento y descargan o lanzan programas, aunque vayan dentro de un archivo comprimido.</p>
+        <code>rusticida scan</code>
       </article>
       <article>
         <h3>Código con trampa</h3>
@@ -151,7 +179,7 @@
     <div class="wrap">
       <div>
         <h2>Vigila mientras trabajas</h2>
-        <p>Arranca al iniciar sesión, sin ventanas y sin permisos de administrador. Analiza lo que llega a Descargas, Escritorio, Documentos e Inicio, revisa los programas abiertos cada tres segundos y te avisa si muchos ficheros se cifran de golpe.</p>
+        <p>Arranca al iniciar sesión, sin ventanas y sin permisos de administrador. Analiza lo que llega a Descargas, Escritorio, Documentos e Inicio, mira cada programa en cuanto se abre y te avisa si muchos ficheros se cifran de golpe.</p>
         <p>Si activas la cuarentena, aísla lo malicioso. Puedes recuperar cualquier fichero cuando quieras.</p>
         <p>Tus ficheros no salen del equipo: solo se conecta para descargar firmas y versiones nuevas.</p>
       </div>
@@ -187,7 +215,7 @@ rusticida protect enable --quarantine
 <span># Ver si funciona y los últimos avisos</span>
 rusticida protect status</code></pre>
       <dl>
-        <div><dt>scan</dt><dd>Analiza ficheros y carpetas, incluido el interior de los ZIP</dd></div>
+        <div><dt>scan</dt><dd>Analiza ficheros y carpetas, incluido el interior de ZIP, RAR y 7z</dd></div>
         <div><dt>watch</dt><dd>Vigila carpetas mientras la terminal está abierta</dd></div>
         <div><dt>protect</dt><dd>Activa, detiene o consulta la protección permanente</dd></div>
         <div><dt>system</dt><dd>Analiza procesos activos, servicios y programas de inicio</dd></div>
@@ -209,12 +237,13 @@ rusticida protect status</code></pre>
     </div>
     <ul>
       <li>No garantiza detectar ataques de día cero ni encuentra vulnerabilidades desconocidas.</li>
-      <li>Avisa justo después de que se escriba un fichero, pero no impide abrirlo.</li>
+      <li>Avisa justo después de que se escriba un fichero o se abra un programa, pero no lo impide.</li>
       <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección.</li>
-      <li>Los procesos que duran menos de tres segundos pueden escapar, y no ve los de administrador.</li>
-      <li>No ve el robo de contraseñas del navegador mientras ocurre.</li>
-      <li>No analiza RAR, 7z ni macros comprimidas de Office.</li>
-      <li>Un malware con tus mismos permisos podría detener la protección.</li>
+      <li>No ve los programas abiertos como administrador, y uno que dure centésimas de segundo puede escapar.</li>
+      <li>Si un programa lee tus contraseñas del navegador en un instante, puede pasar sin aviso.</li>
+      <li>No abre archivos con contraseña ni RAR repartidos en varias partes. Te dice cuáles no pudo revisar.</li>
+      <li>En Android no puede mirar dentro de otras aplicaciones mientras funcionan, y desinstalar siempre lo confirmas tú. Solo se ha probado en un emulador.</li>
+      <li>Un malware con tus mismos permisos podría cerrarla en Windows. Se reactiva sola, salvo que cierre también el icono.</li>
     </ul>
   </section>
 </main>
