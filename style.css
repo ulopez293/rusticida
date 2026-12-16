@@ -174,6 +174,14 @@ pre span { color: var(--code-soft); }
 dt { font: 600 1rem/1.6 var(--mono); }
 dd { color: var(--soft); }
 
+.versus { width: 100%; border-collapse: collapse; margin-top: 2.2rem; table-layout: fixed; }
+.versus th, .versus td { padding: 1.1rem 1.5rem 1.1rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.versus thead th, .versus thead td { border-top: 0; }
+.versus thead th { font: 700 1.3rem/1.3 var(--font); }
+.versus tbody th { font: 650 1.05rem/1.5 var(--font); }
+.versus td:last-child { color: var(--soft); }
+.versus tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+
 .limits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem 4rem; padding-top: 0; }
 .limits .intro { display: block; }
 .limits .intro p { margin-top: 1.1rem; }
@@ -268,6 +276,17 @@ footer .brand { color: var(--ink); }
   .limits li { padding: .9rem 0; font-size: 1.03rem; }
   footer .wrap { flex-direction: column; align-items: flex-start; }
   footer a { display: inline-block; padding-block: .6rem; }
+}
+@media (max-width: 46rem) {
+  .versus, .versus tbody, .versus tr, .versus tbody th, .versus tbody td { display: block; }
+  .versus thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .versus tr { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  .versus tbody tr > *, .versus tbody tr:last-child > * { padding: 0; border: 0; }
+  .versus tbody td { margin-top: .4rem; }
+  .versus td::before { display: inline-block; width: 5.5rem; font-weight: 650; color: var(--ink); }
+  .versus td:nth-child(2)::before { content: "Windows"; }
+  .versus td:nth-child(3)::before { content: "Android"; }
+  .versus tbody td { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
