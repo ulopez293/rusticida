@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Límites y privacidad de Rusticida</title>
+<meta name="description" content="Lo que Rusticida no puede hacer, sus pruebas de falsas alarmas y qué datos salen de tu equipo.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Límites y privacidad de Rusticida">
+<meta property="og:description" content="Lo que Rusticida no puede hacer, sus pruebas de falsas alarmas y qué datos salen de tu equipo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ulopez293.github.io/rusticida/og.png">
+<meta property="og:url" content="https://ulopez293.github.io/rusticida/limites.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0c1413">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menú</button>
+    <nav id="nav" aria-label="Páginas">
+      <a href="windows.html">Windows</a>
+      <a href="android.html">Android</a>
+      <a href="espias.html">Contra espías</a>
+      <a href="comparar.html">Comparar</a>
+      <a href="limites.html" aria-current="page">Límites</a>
+      <a class="nav-get" href="descargar.html">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="lid">
+    <div class="wrap">
+      <h1>Límites y privacidad</h1>
+      <p>Un programa de seguridad que esconde sus límites te pone en peligro. Estos son los nuestros.</p>
+    </div>
+  </div>
+  <section id="limites" class="wrap limits">
+    <div class="intro">
+      <h2>Lo que no hace</h2>
+      <p>Es un proyecto joven, pensado para complementar a Microsoft Defender y no para sustituirlo.</p>
+      <p class="figure"><b>0 de 309.279</b> ficheros de Windows y de programas instalados salieron como maliciosos en una prueba de falsos positivos. Señaló 19 como sospechosos.</p>
+    </div>
+    <ul>
+      <li>No garantiza detectar ataques de día cero ni encuentra vulnerabilidades desconocidas.</li>
+      <li>Avisa justo después de que se escriba un fichero o se abra un programa, pero no lo impide.</li>
+      <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección.</li>
+      <li>Para ver los programas de administrador y los que duran un instante hay que activar la protección reforzada, que pide permiso una vez.</li>
+      <li>Sin la protección reforzada, un programa que lee tus contraseñas del navegador en un instante puede pasar sin aviso, y no se ve quién lee el teclado.</li>
+      <li>Si un archivo lleva contraseña, prueba las más habituales. Si no es ninguna, te la pide: sin ella no puede ver qué hay dentro.</li>
+      <li>No impide ataques sin clic como Pegasus. El modo búnker se lo pone más difícil, sin garantías. En Android reconoce servidores y rastros ya publicados: un espía nuevo puede pasar sin aviso.</li>
+      <li>La versión de Android se prueba en un emulador, no en cada modelo de teléfono.</li>
+      <li>Un malware con permisos de administrador puede apagar la protección en Windows, también la reforzada.</li>
+    </ul>
+  </section>
+  <section id="privacidad" class="dark">
+    <div class="wrap">
+      <div class="intro"><h2>Qué sale de tu equipo</h2><p>No hay cuenta, anuncios ni estadísticas de uso. Estas son todas las conexiones.</p></div>
+      <dl class="data">
+        <div><dt>Tus ficheros</dt><dd>Nunca se envían, ni tampoco su contenido.</dd></div>
+        <div><dt>Firmas y versiones</dt><dd>Se descargan de GitHub y, si añades una clave, de MalwareBazaar.</dd></div>
+        <div><dt>Paquetes de programación</dt><dd>Si un análisis en Windows señala un fichero de un paquete de npm o Go, pregunta a su registro y a <a href="https://osv.dev/">OSV</a> por el nombre y la versión de ese paquete, para saber si es el original. No envía el fichero ni tus rutas.</dd></div>
+        <div><dt>Android</dt><dd>Solo descarga la lista de amenazas. No envía la lista de tus aplicaciones.</dd></div>
+        <div><dt>Sin Internet</dt><dd>Con la opción <code>--offline</code> en Windows, no busca firmas ni comprueba paquetes.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p></div>
+    <nav aria-label="Producto"><b>Producto</b><a href="windows.html">Windows</a><a href="android.html">Android</a><a href="espias.html">Contra espías</a><a href="descargar.html">Descargar</a></nav>
+    <nav aria-label="Información"><b>Información</b><a href="comparar.html">Comparar</a><a href="limites.html" aria-current="page">Límites</a><a href="limites.html#privacidad">Privacidad</a><a href="android/licencias.txt">Licencias</a></nav>
+    <nav aria-label="Ayuda"><b>Ayuda</b><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a></nav>
+  </div>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -6,8 +6,8 @@
 <title>Rusticida: antimalware para Windows y Android</title>
 <meta name="description" content="Antimalware para Windows, escrito en Rust, y para Android. Analiza ficheros, procesos, navegadores y aplicaciones, y explica cada detección.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Rusticida">
-<meta property="og:description" content="Antimalware para Windows y Android que explica cada detección.">
+<meta property="og:title" content="Rusticida: antimalware para Windows y Android">
+<meta property="og:description" content="Antimalware para Windows, escrito en Rust, y para Android. Analiza ficheros, procesos, navegadores y aplicaciones, y explica cada detección.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ulopez293.github.io/rusticida/og.png">
 <meta property="og:url" content="https://ulopez293.github.io/rusticida/">
@@ -24,13 +24,13 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
     <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menú</button>
-    <nav id="nav" aria-label="Secciones">
-      <a href="#prueba">Ejemplos</a>
-      <a href="#deteccion">Detección</a>
-      <a href="#proteccion">Protección</a>
-      <a href="#android">Android</a>
-      <a href="#limites">Límites</a>
-      <a class="nav-get" href="#instalar">Instalar</a>
+    <nav id="nav" aria-label="Páginas">
+      <a href="windows.html">Windows</a>
+      <a href="android.html">Android</a>
+      <a href="espias.html">Contra espías</a>
+      <a href="comparar.html">Comparar</a>
+      <a href="limites.html">Límites</a>
+      <a class="nav-get" href="descargar.html">Descargar</a>
     </nav>
   </div>
 </header>
@@ -46,7 +46,7 @@
           <a class="button second" id="apk" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.apk">Descargar para Android</a>
           <button class="button" id="share" type="button" hidden>Enviar el enlace a tu PC</button>
         </div>
-        <p id="get-note">Beta gratuita, 25 MB. Probada en Windows 11 de 64 bits. <a href="#instalar">Cómo instalarla</a></p>
+        <p id="get-note">Beta gratuita, 25 MB. Probada en Windows 11 de 64 bits. <a href="descargar.html">Cómo instalarla</a></p>
       </div>
       <div class="shots">
         <img class="pc" src="ventana.png" width="1080" height="720" alt="Panel de Rusticida en Windows con el mensaje Estás protegido, el último análisis, la cuarentena y la actividad reciente.">
@@ -58,7 +58,7 @@
   <ul class="wrap facts">
     <li><b>Sin administrador</b> Se instala solo para tu usuario.</li>
     <li><b>Sin cuenta</b> No hay registro ni anuncios.</li>
-    <li><b>Tus ficheros no salen</b> Solo se conecta para descargar firmas y versiones.</li>
+    <li><b>Tus ficheros no salen</b> Nunca se suben. <a href="limites.html#privacidad">Qué sale de tu equipo</a></li>
     <li><b>Actualizaciones firmadas</b> En Windows se instalan solas y rechaza las que no son auténticas.</li>
   </ul>
 
@@ -88,187 +88,34 @@
       </div>
     </div>
   </section>
-
-  <section id="deteccion" class="wrap">
-    <div class="intro">
-      <h2>No todos los indicios pesan igual</h2>
-      <p>Una muestra conocida basta para condenar un fichero. Un rasgo extraño, no: por eso la heurística tiene un tope y nunca aísla nada por sí sola.</p>
-    </div>
-    <div class="weights">
-      <div class="axis" aria-hidden="true"><span>0</span><span>40 Sospechoso</span><span>80 Malicioso</span></div>
-      <article>
-        <h3>Hashes</h3>
-        <p>Ficheros idénticos a muestras ya catalogadas. Puede usar las de MalwareBazaar con una clave gratuita, aún en pruebas.</p>
-        <div class="bar"><i style="width:100%"></i><span>Siempre 100</span></div>
-      </article>
-      <article>
-        <h3>Reglas YARA</h3>
-        <p>Unas 5.000 reglas de YARA Forge, más las propias, buscan familias y técnicas de ataque. Se actualizan cada día.</p>
-        <div class="bar"><i style="width:100%"></i><span>Hasta 100</span></div>
-      </article>
-      <article>
-        <h3>Comportamiento</h3>
-        <p>Lo que hacen los programas abiertos. Un indicio suelto pesa poco; varios juntos delatan a un troyano.</p>
-        <div class="bar"><i style="width:100%"></i><span>Hasta 100, al sumar</span></div>
-      </article>
-      <article>
-        <h3>Heurística</h3>
-        <p>Partes cifradas, nombres engañosos, caracteres invisibles. Puede señalar malware que nadie ha catalogado.</p>
-        <div class="bar"><i style="width:70%"></i><span>Hasta 70</span></div>
-      </article>
+  <section class="wrap">
+    <div class="intro"><h2>Qué quieres proteger</h2></div>
+    <div class="doors">
+      <a href="windows.html"><h3>Un PC con Windows</h3><p>Vigila ficheros, programas, navegadores y Docker. Aísla lo malicioso y te explica qué es cada cosa.</p><span>Ver Windows</span></a>
+      <a href="android.html"><h3>Un teléfono Android</h3><p>Revisa cada aplicación, te dice qué poderes tiene y avisa si algo contacta con un espía.</p><span>Ver Android</span></a>
+      <a class="alert" href="espias.html"><h3>A alguien a quien quieren espiar</h3><p>Busca las técnicas de los programas espía profesionales y cierra las puertas que usan, en el PC y en el teléfono.</p><span>Ver cómo funciona</span></a>
     </div>
   </section>
 
-  <section id="proteccion" class="dark">
-    <div class="wrap watch">
-      <div class="intro">
-        <h2>Vigila mientras trabajas</h2>
-        <p>Arranca al iniciar sesión y se queda en un icono junto al reloj. Si algo cierra la protección, se reactiva sola.</p>
-        <p>En Ajustes puedes activar la protección reforzada: un servicio que vigila también los programas de administrador.</p>
-      </div>
-      <div class="flow">
-        <ol>
-          <li><h3>Llega un fichero</h3><p>Lo analiza en cuanto aparece en Descargas, Escritorio, Documentos o Inicio.</p></li>
-          <li><h3>Se abre un programa</h3><p>Lo mira al momento, junto con sus conexiones y lo que abre.</p></li>
-          <li><h3>Algo va mal</h3><p>Aísla los ficheros maliciosos en una cuarentena de la que puedes recuperarlos, y te avisa.</p></li>
-        </ol>
-        <figure>
-          <div class="toast">
-            <div class="app"><img src="logo.svg" alt="" width="18" height="18">Rusticida</div>
-            <strong>Fichero malicioso detectado</strong>
-            <span>limpieza.bat: Ransomware_Recovery_Sabotage</span>
-            <span>Aislado en cuarentena</span>
-          </div>
-          <figcaption>Ejemplo de aviso</figcaption>
-        </figure>
-      </div>
-      <div class="targets">
-        <article class="wide"><h3>Control remoto</h3><p>Programas ocultos en la memoria de otros, consolas abiertas a distancia, falsos procesos de Windows y documentos que lanzan PowerShell.</p></article>
-        <article><h3>Ransomware</h3><p>Avisa si muchos ficheros se cifran de golpe.</p></article>
-        <article><h3>Navegadores</h3><p>Extensiones impuestas, tráfico desviado y programas que abren tus contraseñas guardadas.</p></article>
-        <article><h3>Office y comprimidos</h3><p>Macros que se ejecutan solas, también dentro de ZIP, RAR o 7z, con contraseña conocida o en varias partes.</p></article>
-        <article><h3>Código con trampa</h3><p>Texto cifrado que acaba en <code>eval</code> y caracteres invisibles.</p></article>
-        <article class="wide"><h3>Docker</h3><p>Contenedores con demasiado poder sobre tu equipo, mineros de criptomonedas y el acceso remoto abierto.</p></article>
-      </div>
+  <section class="dark">
+    <div class="wrap price">
+      <div><h2>0 $ por equipo</h2><p>La protección para empresas cuesta entre 60 y 185 $ por equipo al año. Comparamos qué obtienes a cambio, también donde ellos son mejores.</p></div>
+      <a class="button second" href="comparar.html">Comparar con CrowdStrike</a>
     </div>
   </section>
-
-  <section id="android" class="wrap phone">
-    <div>
-      <h2>Y en tu Android</h2>
-      <p>Revisa cada aplicación en cuanto la instalas y te dice qué poderes tiene.</p>
-      <dl>
-        <div><dt>Amenazas conocidas</dt><dd>Reconoce 148 familias: aplicaciones para espiar a alguien, troyanos bancarios y estafas.</dd></div>
-        <div><dt>Troyanos nuevos</dt><dd>Señala combinaciones típicas, como ver la pantalla, tocar por ti y leer tus SMS, y mira si la aplicación esconde código.</dd></div>
-        <div><dt>APK y ajustes</dt><dd>Comprueba una aplicación antes de instalarla y revisa el bloqueo, los parches y otros ajustes.</dd></div>
-        <div><dt>¿Me están espiando?</dt><dd>Avisa si algo contacta con un servidor conocido de Pegasus u otro espía, si una aplicación consigue leer tus chats o si se usan la cámara o el micrófono con la pantalla apagada. Todo queda en un registro.</dd></div>
-        <div><dt>Privacidad</dt><dd>Solo se conecta para descargar la lista de amenazas. No envía la lista de tus aplicaciones.</dd></div>
-      </dl>
-      <p class="credit">Amenazas conocidas a partir de las listas públicas de <a href="https://github.com/AssoEchap/stalkerware-indicators">Echap</a> (CC BY 4.0), <a href="https://github.com/AmnestyTech/investigations">Amnistía Internacional</a> (CC BY 2.0), ESET, MVT, Prodaft, ThreatLabz y Unit 42. <a href="android/licencias.txt">Licencias</a></p>
-    </div>
-    <img src="android.png" width="720" height="1260" loading="lazy" alt="">
-  </section>
-
-  <section id="diferencias" class="wrap">
-    <div class="intro">
-      <h2>No hace lo mismo en los dos</h2>
-      <p>La versión de Windows es más completa. Android aísla unas aplicaciones de otras, así que ninguna puede vigilar a las demás por dentro.</p>
-    </div>
-    <table class="versus">
-      <thead><tr><td></td><th scope="col">Windows</th><th scope="col">Android</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Amenazas conocidas</th><td>Unas 5.000 reglas, además de las propias</td><td>148 familias de espías, troyanos y estafas</td></tr>
-        <tr><th scope="row">Qué revisa</th><td>Los ficheros que llegan a tus carpetas y los programas que se abren</td><td>Cada aplicación al instalarse, los APK que elijas y los ajustes del teléfono</td></tr>
-        <tr><th scope="row">Programas en marcha</th><td>Sus conexiones, su memoria y si leen tus contraseñas</td><td>Android no deja verlos</td></tr>
-        <tr><th scope="row">Ransomware</th><td>Avisa si se cifran muchos ficheros</td><td>No lo vigila</td></tr>
-        <tr><th scope="row">Si encuentra algo</th><td>Aísla lo malicioso en la cuarentena</td><td>Te avisa y tú confirmas la desinstalación</td></tr>
-        <tr><th scope="row">Conexión a Internet</th><td>Solo para descargar firmas y versiones nuevas</td><td>Solo para descargar la lista de amenazas</td></tr>
-        <tr><th scope="row">Al día</th><td>Firmas diarias y versiones nuevas, sin hacer nada</td><td>Busca una lista nueva cada día. Te avisa de las versiones nuevas y las instalas tú</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section id="instalar" class="wrap">
-    <div class="intro">
-      <h2>Cómo instalarla</h2>
-      <p>Complementa a Microsoft Defender y a Play Protect. Déjalos activados.</p>
-    </div>
-    <div class="install">
-      <article>
-        <h3>Windows</h3>
-        <ol>
-          <li>Descarga <b>Rusticida.exe</b> y ábrelo.</li>
-          <li>Windows mostrará un aviso azul, porque el instalador aún no tiene certificado. Pulsa <b>Más información</b> y <b>Ejecutar de todas formas</b>.</li>
-          <li>Sigue los pasos. Las versiones nuevas llegan solas.</li>
-        </ol>
-        <a class="button" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe">Descargar Rusticida.exe</a>
-      </article>
-      <article>
-        <h3>Android 8 o posterior</h3>
-        <ol>
-          <li>Desde el teléfono, descarga <b>Rusticida.apk</b>. Pesa 1 MB.</li>
-          <li>Acepta el permiso para instalar desde el navegador, porque aún no está en Google Play. Puedes retirarlo después.</li>
-          <li>Desde la 0.2.0 te avisa de las versiones nuevas. Si tienes la 0.1.0, instala esta encima.</li>
-        </ol>
-        <a class="button second" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.apk">Descargar Rusticida.apk</a>
-      </article>
-    </div>
-    <details>
-      <summary>Usarla desde la terminal</summary>
-      <div class="commands">
-      <pre tabindex="0" aria-label="Ejemplo de uso"><code>cd $env:LOCALAPPDATA\Programs\Rusticida
-
-<span># Analizar una carpeta</span>
-rusticida scan $HOME\Downloads
-
-<span># Buscar programas de control remoto</span>
-rusticida hunt
-
-<span># Activar la protección permanente</span>
-rusticida protect enable --quarantine
-
-<span># Ver si funciona y los últimos avisos</span>
-rusticida protect status</code></pre>
-      <dl>
-        <div><dt>scan</dt><dd>Analiza ficheros y carpetas, incluido el interior de ZIP, RAR y 7z</dd></div>
-        <div><dt>watch</dt><dd>Vigila carpetas mientras la terminal está abierta</dd></div>
-        <div><dt>protect</dt><dd>Activa, detiene o consulta la protección permanente</dd></div>
-        <div><dt>system</dt><dd>Analiza procesos activos, servicios y programas de inicio</dd></div>
-        <div><dt>hunt</dt><dd>Busca control remoto y código oculto en memoria</dd></div>
-        <div><dt>browser</dt><dd>Revisa extensiones y desvíos de tráfico</dd></div>
-        <div><dt>docker</dt><dd>Busca contenedores peligrosos y mineros</dd></div>
-        <div><dt>audit</dt><dd>Busca configuraciones inseguras de Windows</dd></div>
-        <div><dt>update</dt><dd>Descarga las últimas firmas y busca versiones nuevas</dd></div>
-        <div><dt>quarantine</dt><dd>Lista, restaura o borra los ficheros aislados</dd></div>
-      </dl>
-      </div>
-    </details>
-  </section>
-
-  <section id="limites" class="wrap limits">
-    <div class="intro">
-      <h2>Lo que no hace</h2>
-      <p>Es un proyecto joven, pensado para complementar a Microsoft Defender y no para sustituirlo.</p>
-      <p class="figure"><b>0 de 309.279</b> ficheros de Windows y de programas instalados salieron como maliciosos en una prueba de falsos positivos. Señaló 19 como sospechosos.</p>
-    </div>
-    <ul>
-      <li>No garantiza detectar ataques de día cero ni encuentra vulnerabilidades desconocidas.</li>
-      <li>Avisa justo después de que se escriba un fichero o se abra un programa, pero no lo impide.</li>
-      <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección.</li>
-      <li>Para ver los programas de administrador y los que duran un instante hay que activar la protección reforzada, que pide permiso una vez.</li>
-      <li>Sin la protección reforzada, un programa que lee tus contraseñas del navegador en un instante puede pasar sin aviso.</li>
-      <li>Si un archivo lleva contraseña, prueba las más habituales. Si no es ninguna, te la pide: sin ella no puede ver qué hay dentro.</li>
-      <li>No impide ataques sin clic como Pegasus. En Android reconoce servidores y rastros ya publicados: un espía nuevo puede pasar sin aviso.</li>
-      <li>La versión de Android se prueba en un emulador, no en cada modelo de teléfono.</li>
-      <li>Un malware con permisos de administrador puede apagar la protección en Windows, también la reforzada.</li>
-    </ul>
+  <section class="wrap closing">
+    <h2>Pruébala gratis</h2>
+    <p>Sin cuenta, sin tarjeta y sin permisos de administrador.</p>
+    <div class="get"><a class="button" href="descargar.html">Descargar Rusticida</a></div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span>
-    <span>¿Tienes una pregunta o una idea? <a href="https://github.com/ulopez293/rusticida/issues">Cuéntala en GitHub</a></span>
+    <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p></div>
+    <nav aria-label="Producto"><b>Producto</b><a href="windows.html">Windows</a><a href="android.html">Android</a><a href="espias.html">Contra espías</a><a href="descargar.html">Descargar</a></nav>
+    <nav aria-label="Información"><b>Información</b><a href="comparar.html">Comparar</a><a href="limites.html">Límites</a><a href="limites.html#privacidad">Privacidad</a><a href="android/licencias.txt">Licencias</a></nav>
+    <nav aria-label="Ayuda"><b>Ayuda</b><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a></nav>
   </div>
 </footer>
 <script src="demo.js"></script>

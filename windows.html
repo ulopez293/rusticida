@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rusticida para Windows: qué detecta y cómo decide</title>
+<meta name="description" content="Reglas, comportamiento y heurística para encontrar malware en Windows. Cada alarma dice qué es el fichero, de dónde salió y si es el original.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Rusticida para Windows: qué detecta y cómo decide">
+<meta property="og:description" content="Reglas, comportamiento y heurística para encontrar malware en Windows. Cada alarma dice qué es el fichero, de dónde salió y si es el original.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ulopez293.github.io/rusticida/og.png">
+<meta property="og:url" content="https://ulopez293.github.io/rusticida/windows.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0c1413">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menú</button>
+    <nav id="nav" aria-label="Páginas">
+      <a href="windows.html" aria-current="page">Windows</a>
+      <a href="android.html">Android</a>
+      <a href="espias.html">Contra espías</a>
+      <a href="comparar.html">Comparar</a>
+      <a href="limites.html">Límites</a>
+      <a class="nav-get" href="descargar.html">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="lid">
+    <div class="wrap">
+      <h1>Protección para Windows</h1>
+      <p>Analiza lo que llega, vigila lo que se abre y te explica cada alarma para que decidas con datos.</p>
+      <div class="get"><a class="button" href="descargar.html">Descargar para Windows</a></div>
+    </div>
+  </div>
+  <section id="contexto" class="wrap dossier">
+    <div class="intro">
+      <h2>No te deja solo con una alarma</h2>
+      <p>De cada fichero sospechoso averigua qué es, quién lo trajo y qué significa el aviso. Si pertenece a un paquete de npm o de Go, lo compara con el que publicó su autor.</p>
+      <p>Solo aparta lo que puede demostrar, nunca por su nombre o su carpeta. Y lo apartado se sigue viendo.</p>
+    </div>
+    <figure>
+      <div class="card">
+        <div class="head"><div><strong>flow.js</strong><code>…\node_modules\prettier\plugins\flow.js</code></div><p class="num"><b>45</b>Sospechoso</p></div>
+        <p>La línea 13 esconde código tras más de 200 espacios.</p>
+        <dl>
+          <div><dt>Qué es</dt><dd>Código JavaScript: actúa si lo carga una web o un programa, o al abrirlo.</dd></div>
+          <div><dt>Pertenece a</dt><dd>prettier 3.3.3 (npm), dentro de ionic 1.104.0 (extensión de Cursor).</dd></div>
+          <div><dt>Qué significa</dt><dd>Así se esconden ataques; también queda así en tablas y comentarios alineados.</dd></div>
+          <div class="ok"><dt>Comprobado</dt><dd>Idéntico, byte a byte, al publicado en npm.</dd></div>
+        </dl>
+      </div>
+      <figcaption>Resultado real en un equipo de desarrollo</figcaption>
+    </figure>
+  </section>
+
+  <section id="deteccion" class="wrap">
+    <div class="intro">
+      <h2>No todos los indicios pesan igual</h2>
+      <p>Una muestra conocida basta para condenar un fichero. Un rasgo extraño, no: por eso la heurística tiene un tope y nunca aísla nada por sí sola.</p>
+    </div>
+    <div class="weights">
+      <div class="axis" aria-hidden="true"><span>0</span><span>40 Sospechoso</span><span>80 Malicioso</span></div>
+      <article>
+        <h3>Hashes</h3>
+        <p>Ficheros idénticos a muestras ya catalogadas. Puede usar las de MalwareBazaar con una clave gratuita, aún en pruebas.</p>
+        <div class="bar"><i style="width:100%"></i><span>Siempre 100</span></div>
+      </article>
+      <article>
+        <h3>Reglas YARA</h3>
+        <p>Unas 5.000 reglas de YARA Forge, más las propias, buscan familias y técnicas de ataque. Se actualizan cada día.</p>
+        <div class="bar"><i style="width:100%"></i><span>Hasta 100</span></div>
+      </article>
+      <article>
+        <h3>Comportamiento</h3>
+        <p>Lo que hacen los programas abiertos. Un indicio suelto pesa poco; varios juntos delatan a un troyano.</p>
+        <div class="bar"><i style="width:100%"></i><span>Hasta 100, al sumar</span></div>
+      </article>
+      <article>
+        <h3>Heurística</h3>
+        <p>Partes cifradas, nombres engañosos, caracteres invisibles. Puede señalar malware que nadie ha catalogado.</p>
+        <div class="bar"><i style="width:70%"></i><span>Hasta 70</span></div>
+      </article>
+    </div>
+  </section>
+  <section id="proteccion" class="dark">
+    <div class="wrap watch">
+      <div class="intro">
+        <h2>Vigila mientras trabajas</h2>
+        <p>Arranca al iniciar sesión y se queda en un icono junto al reloj. Si algo cierra la protección, se reactiva sola.</p>
+        <p>En Ajustes puedes activar la protección reforzada: un servicio que vigila también los programas de administrador.</p>
+      </div>
+      <div class="flow">
+        <ol>
+          <li><h3>Llega un fichero</h3><p>Lo analiza en cuanto aparece en Descargas, Escritorio, Documentos o Inicio.</p></li>
+          <li><h3>Se abre un programa</h3><p>Lo mira al momento, junto con sus conexiones y lo que abre.</p></li>
+          <li><h3>Algo va mal</h3><p>Aísla los ficheros maliciosos en una cuarentena de la que puedes recuperarlos, y te avisa.</p></li>
+        </ol>
+        <figure>
+          <div class="toast">
+            <div class="app"><img src="logo.svg" alt="" width="18" height="18">Rusticida</div>
+            <strong>Fichero malicioso detectado</strong>
+            <span>limpieza.bat: Ransomware_Recovery_Sabotage</span>
+            <span>Aislado en cuarentena</span>
+          </div>
+          <figcaption>Ejemplo de aviso</figcaption>
+        </figure>
+      </div>
+      <div class="targets">
+        <article class="wide"><h3>Programas espía</h3><p>Los que usan el micrófono o la cámara sin que nadie responda por ellos, leen el teclado, se esconden en programas de Windows o borran su rastro. Si uno se borra, guarda una copia como prueba.</p></article>
+        <article class="wide"><h3>Control remoto</h3><p>Programas ocultos en la memoria de otros, consolas abiertas a distancia, falsos procesos de Windows y documentos que lanzan PowerShell.</p></article>
+        <article><h3>Ransomware</h3><p>Avisa si muchos ficheros se cifran de golpe.</p></article>
+        <article><h3>Navegadores</h3><p>Bloquea extensiones maliciosas y avisa de tráfico desviado, programas que abren tus contraseñas y actualizaciones sin aplicar.</p></article>
+        <article><h3>Office y comprimidos</h3><p>Macros que se ejecutan solas, también dentro de ZIP, RAR o 7z, con contraseña conocida o en varias partes.</p></article>
+        <article><h3>Código con trampa</h3><p>Texto cifrado que acaba en <code>eval</code> y caracteres invisibles.</p></article>
+        <article class="wide"><h3>Docker</h3><p>Contenedores con demasiado poder sobre tu equipo, mineros de criptomonedas y el acceso remoto abierto.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap closing">
+    <h2>Pruébala gratis</h2>
+    <p>Sin cuenta, sin tarjeta y sin permisos de administrador.</p>
+    <div class="get"><a class="button" href="descargar.html">Descargar Rusticida</a></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p></div>
+    <nav aria-label="Producto"><b>Producto</b><a href="windows.html" aria-current="page">Windows</a><a href="android.html">Android</a><a href="espias.html">Contra espías</a><a href="descargar.html">Descargar</a></nav>
+    <nav aria-label="Información"><b>Información</b><a href="comparar.html">Comparar</a><a href="limites.html">Límites</a><a href="limites.html#privacidad">Privacidad</a><a href="android/licencias.txt">Licencias</a></nav>
+    <nav aria-label="Ayuda"><b>Ayuda</b><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a></nav>
+  </div>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

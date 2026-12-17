@@ -57,23 +57,19 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Señala en el menú la sección que se está leyendo.
-const links = [...nav.querySelectorAll('a:not(.nav-get)')];
-const seen = new IntersectionObserver((entries) => {
-  for (const { target, isIntersecting } of entries) {
-    const link = links.find((a) => a.hash === `#${target.id}`);
-    if (isIntersecting) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  }
-}, { rootMargin: '-35% 0px -64% 0px' });
-links.forEach((a) => seen.observe(document.querySelector(a.hash)));
+// La web tenía una sola página: los enlaces antiguos siguen llevando a su sitio.
+const MOVED = { deteccion: 'windows', proteccion: 'windows', android: 'android', diferencias: 'descargar', instalar: 'descargar', limites: 'limites' };
+const moved = MOVED[location.hash.slice(1)];
+if ($('prueba') && moved) location.replace(`${moved}.html${location.hash}`);
 
 // ---------- Descarga desde un teléfono ----------
-if (/Android/i.test(navigator.userAgent)) {
+if (!$('get-note')) {
+  // Solo la portada cambia el orden de las descargas.
+} else if (/Android/i.test(navigator.userAgent)) {
   $('apk').classList.remove('second');
   $('exe').classList.add('second');
   $('exe').before($('apk'));
-  $('get-note').innerHTML = 'Beta gratuita, 1 MB. Para Android 8 o posterior. <a href="#instalar">Cómo instalarla</a>';
+  $('get-note').innerHTML = 'Beta gratuita, 1 MB. Para Android 8 o posterior. <a href="descargar.html">Cómo instalarla</a>';
 } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
   // Ahí no se puede instalar: lo útil es mandarse el enlace al ordenador.
   const share = $('share');

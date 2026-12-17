@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargar Rusticida para Windows y Android</title>
+<meta name="description" content="Descarga gratuita de Rusticida para Windows de 64 bits y Android 8 o posterior, con los pasos de instalación y las órdenes de la terminal.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Descargar Rusticida para Windows y Android">
+<meta property="og:description" content="Descarga gratuita de Rusticida para Windows de 64 bits y Android 8 o posterior, con los pasos de instalación y las órdenes de la terminal.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ulopez293.github.io/rusticida/og.png">
+<meta property="og:url" content="https://ulopez293.github.io/rusticida/descargar.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0c1413">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menú</button>
+    <nav id="nav" aria-label="Páginas">
+      <a href="windows.html">Windows</a>
+      <a href="android.html">Android</a>
+      <a href="espias.html">Contra espías</a>
+      <a href="comparar.html">Comparar</a>
+      <a href="limites.html">Límites</a>
+      <a class="nav-get" href="descargar.html">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="lid">
+    <div class="wrap">
+      <h1>Descargar Rusticida</h1>
+      <p>Gratis y en beta. Windows de 64 bits y Android 8 o posterior.</p>
+    </div>
+  </div>
+  <section id="instalar" class="wrap">
+    <div class="intro">
+      <h2>Dos minutos en cada equipo</h2>
+      <p>Complementa a Microsoft Defender y a Play Protect. Déjalos activados.</p>
+    </div>
+    <div class="install">
+      <article>
+        <h3>Windows</h3>
+        <ol>
+          <li>Descarga <b>Rusticida.exe</b> y ábrelo.</li>
+          <li>Windows mostrará un aviso azul, porque el instalador aún no tiene certificado. Pulsa <b>Más información</b> y <b>Ejecutar de todas formas</b>.</li>
+          <li>Sigue los pasos. Las versiones nuevas llegan solas.</li>
+        </ol>
+        <a class="button" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe">Descargar Rusticida.exe</a>
+      </article>
+      <article>
+        <h3>Android 8 o posterior</h3>
+        <ol>
+          <li>Desde el teléfono, descarga <b>Rusticida.apk</b>. Pesa 1 MB.</li>
+          <li>Acepta el permiso para instalar desde el navegador, porque aún no está en Google Play. Puedes retirarlo después.</li>
+          <li>Desde la 0.2.0 te avisa de las versiones nuevas. Si tienes la 0.1.0, instala esta encima.</li>
+        </ol>
+        <a class="button second" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.apk">Descargar Rusticida.apk</a>
+      </article>
+    </div>
+    <details>
+      <summary>Usarla desde la terminal</summary>
+      <div class="commands">
+      <pre tabindex="0" aria-label="Ejemplo de uso"><code>cd $env:LOCALAPPDATA\Programs\Rusticida
+
+<span># Analizar una carpeta</span>
+rusticida scan $HOME\Downloads
+
+<span># Buscar programas de control remoto</span>
+rusticida hunt
+
+<span># Activar la protección permanente</span>
+rusticida protect enable --quarantine
+
+<span># Ver si funciona y los últimos avisos</span>
+rusticida protect status</code></pre>
+      <dl>
+        <div><dt>scan</dt><dd>Analiza ficheros y carpetas, incluido el interior de ZIP, RAR y 7z</dd></div>
+        <div><dt>watch</dt><dd>Vigila carpetas mientras la terminal está abierta</dd></div>
+        <div><dt>protect</dt><dd>Activa, detiene o consulta la protección permanente</dd></div>
+        <div><dt>system</dt><dd>Analiza procesos activos, servicios y programas de inicio</dd></div>
+        <div><dt>hunt</dt><dd>Busca control remoto, código oculto en memoria y programas espía</dd></div>
+        <div><dt>browser</dt><dd>Revisa extensiones y desvíos de tráfico</dd></div>
+        <div><dt>docker</dt><dd>Busca contenedores peligrosos y mineros</dd></div>
+        <div><dt>audit</dt><dd>Busca configuraciones inseguras de Windows</dd></div>
+        <div><dt>update</dt><dd>Descarga las últimas firmas y busca versiones nuevas</dd></div>
+        <div><dt>quarantine</dt><dd>Lista, restaura o borra los ficheros aislados</dd></div>
+      </dl>
+      </div>
+    </details>
+  </section>
+  <section id="diferencias" class="wrap">
+    <div class="intro">
+      <h2>Qué hace en cada uno</h2>
+      <p>La versión de Windows es más completa. Android aísla unas aplicaciones de otras, así que ninguna puede vigilar a las demás por dentro.</p>
+    </div>
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Windows</th><th scope="col">Android</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Amenazas conocidas</th><td>Unas 5.000 reglas, además de las propias</td><td>148 familias de espías, troyanos y estafas</td></tr>
+        <tr><th scope="row">Qué revisa</th><td>Los ficheros que llegan a tus carpetas y los programas que se abren</td><td>Cada aplicación al instalarse, los APK que elijas y los ajustes del teléfono</td></tr>
+        <tr><th scope="row">Programas en marcha</th><td>Sus conexiones, su memoria y si leen tus contraseñas, tu teclado o tu micrófono</td><td>Android no deja verlos. En modo búnker, qué servidores conocidos de espías buscan</td></tr>
+        <tr><th scope="row">Ransomware</th><td>Avisa si se cifran muchos ficheros</td><td>No lo vigila</td></tr>
+        <tr><th scope="row">Si encuentra algo</th><td>Aísla lo malicioso en la cuarentena</td><td>Te avisa y tú confirmas la desinstalación</td></tr>
+        <tr><th scope="row">Conexión a Internet</th><td>Para descargar firmas y versiones, y comprobar paquetes sospechosos</td><td>Solo para descargar la lista de amenazas</td></tr>
+        <tr><th scope="row">Al día</th><td>Firmas diarias y versiones nuevas, sin hacer nada</td><td>Busca una lista nueva cada día. Te avisa de las versiones nuevas y las instalas tú</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p></div>
+    <nav aria-label="Producto"><b>Producto</b><a href="windows.html">Windows</a><a href="android.html">Android</a><a href="espias.html">Contra espías</a><a href="descargar.html" aria-current="page">Descargar</a></nav>
+    <nav aria-label="Información"><b>Información</b><a href="comparar.html">Comparar</a><a href="limites.html">Límites</a><a href="limites.html#privacidad">Privacidad</a><a href="android/licencias.txt">Licencias</a></nav>
+    <nav aria-label="Ayuda"><b>Ayuda</b><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a></nav>
+  </div>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>
