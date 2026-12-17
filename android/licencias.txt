@@ -5,6 +5,11 @@ https://github.com/AssoEchap/stalkerware-indicators
 https://creativecommons.org/licenses/by/4.0/
 Cambios: solo se conservan nombres, paquetes y certificados.
 
+Amnistía Internacional, investigations: CC BY 2.0
+https://github.com/AmnestyTech/investigations
+https://creativecommons.org/licenses/by/2.0/
+Cambios: solo se conservan nombres, paquetes, certificados, huellas y dominios.
+
 ==== ESET, malware-ioc
 
 Copyright (c) 2014-2018 ESET spol. s r.o.
