@@ -162,6 +162,7 @@ figcaption { margin-top: .8rem; font-size: .92rem; color: var(--soft); }
 .install ol { margin: 1.1rem 0 1.8rem; padding-left: 1.3rem; display: grid; gap: .7rem; color: var(--soft); }
 .install b { color: var(--ink); }
 .install .button { margin-top: auto; }
+.donate { margin-top: 1.5rem; color: var(--soft); }
 details { margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 12px; }
 summary { padding: 1.1rem clamp(1.4rem, 3vw, 2.2rem); font-weight: 650; font-size: 1.1rem; cursor: pointer; }
 details .commands { padding: .5rem clamp(1.4rem, 3vw, 2.2rem) 2rem; margin-top: 0; }
