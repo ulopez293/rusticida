@@ -54,6 +54,14 @@ https://github.com/gendigitalinc/ioc  Detection Rule License (DRL) 1.1, la misma
 https://yaraify.abuse.ch/yarahub/  Van dentro del programa y sin cambios. Cada regla conserva su autor
 y su licencia (CC0, CC BY, CC BY-SA, CC BY-NC o CC BY-NC-SA 4.0). Algunas solo permiten uso no comercial.
 
+==== Extensiones maliciosas (rules/extensiones.txt)
+Modificado a partir de: chrome-mal-ids, de The Privacy Commons Institute
+https://github.com/The-Privacy-Commons-Institute/chrome-mal-ids
+y de los datos de malext.io (malicious_extension_sentry), de toborrm9
+https://github.com/toborrm9/malicious_extension_sentry
+Licencia Creative Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/  Se han filtrado (solo las de daño probado) y unido.
+
 ==== LOLDrivers
 https://www.loldrivers.io/  Licencia Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
 

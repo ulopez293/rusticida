@@ -131,3 +131,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+IA de aplicaciones (ia-apps.json): entrenada con NATICUSdroid (Android Permissions) Dataset,
+de Akshay Mathur (2021), UCI Machine Learning Repository, https://doi.org/10.24432/C5FS64.
+Licencia Creative Commons Attribution 4.0 International (CC BY 4.0).

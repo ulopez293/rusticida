@@ -57,7 +57,7 @@
       <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección.</li>
       <li>Para ver los programas de administrador y los que duran un instante hay que activar la protección reforzada, que pide permiso una vez.</li>
       <li>Sin la protección reforzada, un programa que lee tus contraseñas del navegador en un instante puede pasar sin aviso, y no se ve quién lee el teclado.</li>
-      <li>No lo detecta todo. En nuestra última medición con 412 técnicas de ataque públicas de <a href="https://github.com/redcanaryco/atomic-red-team">Atomic Red Team</a>, avisó de 270 (66 %), sin ninguna falsa alarma. Es una prueba nuestra, no la de un laboratorio independiente, así que no sirve para compararla con otros antivirus.</li>
+      <li>No lo detecta todo. En una medición nuestra lanzamos 412 casos de prueba públicos de <a href="https://github.com/redcanaryco/atomic-red-team">Atomic Red Team</a> (variantes de 48 técnicas de ataque) en un Windows aislado, y Rusticida avisó durante 270 de ellos (66 %), sin ninguna falsa alarma. Cuidado al leer esa cifra: cuenta un aviso que llega mientras corre el caso, no que el ataque se impidiera, y la máquina relaciona aviso y caso por la hora. Es una prueba nuestra, no la de un laboratorio independiente, y no sirve para compararla con otros antivirus ni dice nada de cuánto detectaría Pegasus.</li>
       <li>Si un archivo lleva contraseña, prueba las más habituales. Si no es ninguna, te la pide: sin ella no puede ver qué hay dentro.</li>
       <li>No impide ataques sin clic como Pegasus. El modo búnker se lo pone más difícil, sin garantías. En Android reconoce servidores y rastros ya publicados: un espía nuevo puede pasar sin aviso.</li>
       <li>La versión de Android se prueba en un emulador, no en cada modelo de teléfono.</li>
@@ -81,7 +81,7 @@
 
 <footer>
   <div class="wrap">
-    <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p></div>
+    <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p><p>Creado por Ubaldo Lopez · © 2026</p></div>
     <nav aria-label="Producto"><b>Producto</b><a href="windows.html">Windows</a><a href="android.html">Android</a><a href="espias.html">Contra espías</a><a href="descargar.html">Descargar</a></nav>
     <nav aria-label="Información"><b>Información</b><a href="comparar.html">Comparar</a><a href="limites.html" aria-current="page">Límites</a><a href="limites.html#privacidad">Privacidad</a><a href="android/licencias.txt">Licencias</a></nav>
     <nav aria-label="Ayuda"><b>Ayuda</b><a href="ayuda.html">Paso a paso</a><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a><a href="https://www.paypal.com/paypalme/ulopez293/100MXN">Donar con PayPal</a></nav>
