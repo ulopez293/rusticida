@@ -30,6 +30,7 @@
       <a href="espias.html">Contra espías</a>
       <a href="comparar.html">Comparar</a>
       <a href="limites.html">Límites</a>
+      <a href="ayuda.html">Ayuda</a>
       <a class="nav-get" href="descargar.html">Descargar</a>
     </nav>
   </div>
@@ -73,12 +74,12 @@
       <div class="axis" aria-hidden="true"><span>0</span><span>40 Sospechoso</span><span>80 Malicioso</span></div>
       <article>
         <h3>Hashes</h3>
-        <p>Ficheros idénticos a muestras ya catalogadas. Puede usar las de MalwareBazaar con una clave gratuita, aún en pruebas.</p>
+        <p>Más de 760.000 muestras y controladores peligrosos que han publicado ESET, Cisco Talos, Unit 42 y otros equipos. <a href="windows/licencias.txt">Fuentes y licencias</a></p>
         <div class="bar"><i style="width:100%"></i><span>Siempre 100</span></div>
       </article>
       <article>
         <h3>Reglas YARA</h3>
-        <p>Unas 5.000 reglas de YARA Forge, más las propias, buscan familias y técnicas de ataque. Se actualizan cada día.</p>
+        <p>Unas 11.900 reglas de YARA Forge, más las propias, buscan familias y técnicas de ataque. Se actualizan cada día.</p>
         <div class="bar"><i style="width:100%"></i><span>Hasta 100</span></div>
       </article>
       <article>
@@ -98,7 +99,8 @@
       <div class="intro">
         <h2>Vigila mientras trabajas</h2>
         <p>Arranca al iniciar sesión y se queda en un icono junto al reloj. Si algo cierra la protección, se reactiva sola.</p>
-        <p>En Ajustes puedes activar la protección reforzada: un servicio que vigila también los programas de administrador.</p>
+        <p>En Ajustes puedes activar la protección reforzada: un servicio que vigila también los programas de administrador y pausa cada programa desconocido mientras lo analiza.</p>
+        <p>ClamAV, el antivirus libre de Cisco, da una segunda opinión: repasa lo nuevo con sus 3,6 millones de firmas y se cierra. <a href="ayuda.html">Cómo encenderlo todo</a></p>
       </div>
       <div class="flow">
         <ol>
@@ -119,10 +121,17 @@
       <div class="targets">
         <article class="wide"><h3>Programas espía</h3><p>Los que usan el micrófono o la cámara sin que nadie responda por ellos, leen el teclado, se esconden en programas de Windows o borran su rastro. Si uno se borra, guarda una copia como prueba.</p></article>
         <article class="wide"><h3>Control remoto</h3><p>Programas ocultos en la memoria de otros, consolas abiertas a distancia, falsos procesos de Windows y documentos que lanzan PowerShell.</p></article>
-        <article><h3>Ransomware</h3><p>Avisa si muchos ficheros se cifran de golpe.</p></article>
-        <article><h3>Navegadores</h3><p>Bloquea extensiones maliciosas y avisa de tráfico desviado, programas que abren tus contraseñas y actualizaciones sin aplicar.</p></article>
+        <article><h3>Ransomware</h3><p>Con la protección reforzada, encuentra qué programa está cifrando tus ficheros y lo cierra. En nuestras pruebas lo corta en menos de dos segundos.</p></article>
+        <article><h3>Navegadores</h3><p>Bloquea extensiones maliciosas y avisa de tráfico desviado y actualizaciones sin aplicar.</p></article>
+        <article class="wide"><h3>Tus contraseñas guardadas</h3><p>Si un programa copia las contraseñas o las sesiones del navegador, Rusticida borra la copia, cierra a quien la hizo y anota a qué servidores estaba conectado. También si lo hace un navegador abierto sin ventana, como hacen los ladrones de sesiones, aunque esté firmado.</p></article>
+        <article><h3>Scripts</h3><p>Lee cada script de PowerShell, VBScript o JavaScript justo antes de que se ejecute, aunque venga cifrado, y para los que apagan defensas.</p></article>
+        <article><h3>Órdenes de ataque</h3><p>Unas 1.800 reglas de Sigma y las propias juzgan la orden completa de cada programa, los cambios del Registro y las tareas que se quedan para siempre.</p></article>
+        <article><h3>Memorias USB</h3><p>Repasa cada memoria o disco en cuanto lo conectas.</p></article>
+        <article><h3>Cuentas nuevas</h3><p>Avisa si aparece un usuario o un administrador que nadie ha pedido.</p></article>
         <article><h3>Office y comprimidos</h3><p>Macros que se ejecutan solas, también dentro de ZIP, RAR o 7z, con contraseña conocida o en varias partes.</p></article>
         <article><h3>Código con trampa</h3><p>Texto cifrado que acaba en <code>eval</code> y caracteres invisibles.</p></article>
+        <article><h3>Sitios peligrosos</h3><p>Los que figuran en nuestras listas o en Quad9 no cargan en ningún programa.</p></article>
+        <article><h3>Programas que cambian</h3><p>Recuerda quién firma cada programa y qué suele abrir, y avisa si deja de encajar.</p></article>
         <article class="wide"><h3>Docker</h3><p>Contenedores con demasiado poder sobre tu equipo, mineros de criptomonedas y el acceso remoto abierto.</p></article>
       </div>
     </div>
@@ -139,7 +148,7 @@
     <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p></div>
     <nav aria-label="Producto"><b>Producto</b><a href="windows.html" aria-current="page">Windows</a><a href="android.html">Android</a><a href="espias.html">Contra espías</a><a href="descargar.html">Descargar</a></nav>
     <nav aria-label="Información"><b>Información</b><a href="comparar.html">Comparar</a><a href="limites.html">Límites</a><a href="limites.html#privacidad">Privacidad</a><a href="android/licencias.txt">Licencias</a></nav>
-    <nav aria-label="Ayuda"><b>Ayuda</b><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a><a href="https://www.paypal.com/paypalme/ulopez293/100MXN">Donar con PayPal</a></nav>
+    <nav aria-label="Ayuda"><b>Ayuda</b><a href="ayuda.html">Paso a paso</a><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a><a href="https://www.paypal.com/paypalme/ulopez293/100MXN">Donar con PayPal</a></nav>
   </div>
 </footer>
 <script src="demo.js"></script>

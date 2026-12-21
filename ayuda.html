@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda de Rusticida para Windows, paso a paso</title>
+<meta name="description" content="Cómo activar la protección reforzada, la protección web, ClamAV y las firmas de abuse.ch en Rusticida, explicado paso a paso.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Ayuda de Rusticida para Windows, paso a paso">
+<meta property="og:description" content="Cómo activar la protección reforzada, la protección web, ClamAV y las firmas de abuse.ch en Rusticida, explicado paso a paso.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ulopez293.github.io/rusticida/og.png">
+<meta property="og:url" content="https://ulopez293.github.io/rusticida/ayuda.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0c1413">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Rusticida</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menú</button>
+    <nav id="nav" aria-label="Páginas">
+      <a href="windows.html">Windows</a>
+      <a href="android.html">Android</a>
+      <a href="espias.html">Contra espías</a>
+      <a href="comparar.html">Comparar</a>
+      <a href="limites.html">Límites</a>
+      <a href="ayuda.html" aria-current="page">Ayuda</a>
+      <a class="nav-get" href="descargar.html">Descargar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="lid">
+    <div class="wrap">
+      <h1>Ayuda paso a paso</h1>
+      <p>Rusticida funciona desde que lo instalas. Esto es lo que puedes encender para que te proteja más, en Windows.</p>
+      <div class="get"><a class="button" href="descargar.html">Descargar para Windows</a></div>
+    </div>
+  </div>
+  <section id="reforzada" class="wrap">
+    <div class="intro">
+      <h2>Primero, lo imprescindible</h2>
+      <p>Está todo en la pestaña <b>Ajustes</b> de Rusticida. Windows te pedirá permiso de administrador.</p>
+    </div>
+    <div class="install">
+      <article id="proteccion-reforzada">
+        <h3>Protección reforzada</h3>
+        <ol>
+          <li>Abre Rusticida y entra en <b>Ajustes</b>.</li>
+          <li>Enciende <b>Protección reforzada</b>.</li>
+          <li>Cuando Windows pregunte, pulsa <b>Sí</b>.</li>
+        </ol>
+        <p>Vigila también los programas de administrador, frena el ransomware y recuerda cómo son tus programas para avisarte si uno cambia de forma rara.</p>
+      </article>
+      <article id="proteccion-web">
+        <h3>Protección web</h3>
+        <ol>
+          <li>Se enciende junto con la protección reforzada. Puedes cambiarlo en <b>Ajustes</b>.</li>
+          <li>Si usas Firefox, ciérralo y vuelve a abrirlo.</li>
+          <li>Si un sitio bueno no carga, apágala, prueba otra vez y cuéntanoslo.</li>
+        </ol>
+        <p>Los sitios peligrosos conocidos no cargan en ningún programa. Usa nuestras listas y <a href="https://quad9.net/">Quad9</a>, un servicio gratuito que recibe el nombre de los sitios que abres, pero no lo que haces en ellos. Si deja de responder, se aparta para no dejarte sin Internet.</p>
+      </article>
+      <article id="modo-estricto">
+        <h3>Modo estricto</h3>
+        <ol>
+          <li>En <b>Ajustes</b>, baja a <b>Modo estricto</b> y pulsa <b>Empezar la prueba</b>. No corta nada: solo anota.</li>
+          <li>Usa el equipo unos días con normalidad y vuelve a mirar la lista.</li>
+          <li>Pulsa <b>Activar</b>. Lo que usaste durante la prueba y no es malicioso queda permitido.</li>
+          <li>Si corta algo tuyo, búscalo en esa misma lista y pulsa <b>Permitir</b>.</li>
+        </ol>
+        <p>Windows se niega a abrir los programas sin firma que estén en Descargas, el escritorio o carpetas temporales, antes de que ejecuten nada. Necesita Windows 11 Pro y la protección reforzada. Si programas, añade la carpeta de tu proyecto: lo que haya en ella se podrá abrir.</p>
+      </article>
+      <article id="scripts">
+        <h3>Scripts</h3>
+        <p>No hay que encender nada: viene con la protección reforzada. PowerShell, Office y otros programas le enseñan a Rusticida lo que van a ejecutar, ya descifrado. Si es malicioso, no se ejecuta.</p>
+      </article>
+    </div>
+  </section>
+  <section id="firmas" class="wrap">
+    <div class="intro">
+      <h2>Después, más firmas</h2>
+      <p>Las firmas son las huellas de los virus que alguien ya ha descubierto. Rusticida trae las suyas; con esto tendrás más.</p>
+    </div>
+    <div class="install">
+      <article id="clamav">
+        <h3>Segunda opinión con ClamAV</h3>
+        <ol>
+          <li>En una instalación nueva ya viene encendida si tu equipo tiene 6 GB de memoria o más.</li>
+          <li>Si no, enciéndela en <b>Ajustes</b>.</li>
+          <li>Espera unos minutos: Rusticida descarga unos 350 MB y lo prepara solo.</li>
+        </ol>
+        <p>Es el antivirus libre de Cisco. Mientras trabaja usa más de 1 GB de memoria; después se cierra.</p>
+      </article>
+      <article id="abuse">
+        <h3>Firmas de abuse.ch</h3>
+        <ol>
+          <li>Crea una cuenta gratis en <a href="https://auth.abuse.ch/">auth.abuse.ch</a>.</li>
+          <li>En el menú de tu cuenta, abre <b>API Access</b> y genera tu <b>Auth Key</b>.</li>
+          <li>Cópiala. Es como una contraseña: no la compartas ni la enseñes en una captura.</li>
+          <li>En Rusticida, abre <b>Ajustes</b>, baja a <b>Más firmas con abuse.ch</b>, pégala y pulsa <b>Guardar</b>.</li>
+        </ol>
+        <p>Añade las muestras que investigadores de todo el mundo publican en MalwareBazaar y ThreatFox. Es opcional y solo para uso sin ánimo de lucro. Windows guarda la clave cifrada en tu equipo.</p>
+      </article>
+    </div>
+  </section>
+  <section id="avisos" class="wrap">
+    <div class="intro">
+      <h2>Cuando salga un aviso</h2>
+      <p>No todos significan que tengas un virus.</p>
+    </div>
+    <div class="install">
+      <article>
+        <h3>Malicioso</h3>
+        <ol>
+          <li>Rusticida ya lo ha apartado, si tienes encendido <b>Aislar lo malicioso</b>.</li>
+          <li>No lo restaures salvo que sepas con seguridad qué es.</li>
+          <li>Haz un análisis completo y cambia tus contraseñas desde otro equipo si llegaste a abrirlo.</li>
+        </ol>
+      </article>
+      <article>
+        <h3>Sospechoso</h3>
+        <ol>
+          <li>Tiene algo raro, pero puede ser normal. Sigue en su sitio.</li>
+          <li>Lee la explicación: de dónde salió y si es el original.</li>
+          <li>Si no lo reconoces, no lo abras y pregunta en <a href="https://github.com/ulopez293/rusticida/issues">GitHub</a>.</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p></div>
+    <nav aria-label="Producto"><b>Producto</b><a href="windows.html">Windows</a><a href="android.html">Android</a><a href="espias.html">Contra espías</a><a href="descargar.html">Descargar</a></nav>
+    <nav aria-label="Información"><b>Información</b><a href="comparar.html">Comparar</a><a href="limites.html">Límites</a><a href="limites.html#privacidad">Privacidad</a><a href="android/licencias.txt">Licencias</a></nav>
+    <nav aria-label="Ayuda"><b>Ayuda</b><a href="ayuda.html" aria-current="page">Paso a paso</a><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a><a href="https://www.paypal.com/paypalme/ulopez293/100MXN">Donar con PayPal</a></nav>
+  </div>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

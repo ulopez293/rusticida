@@ -30,6 +30,7 @@
       <a href="espias.html">Contra espías</a>
       <a href="comparar.html">Comparar</a>
       <a href="limites.html" aria-current="page">Límites</a>
+      <a href="ayuda.html">Ayuda</a>
       <a class="nav-get" href="descargar.html">Descargar</a>
     </nav>
   </div>
@@ -50,10 +51,13 @@
     </div>
     <ul>
       <li>No garantiza detectar ataques de día cero ni encuentra vulnerabilidades desconocidas.</li>
-      <li>Avisa justo después de que se escriba un fichero o se abra un programa, pero no lo impide.</li>
+      <li>Avisa justo después de que se escriba un fichero o se abra un programa. Solo la protección reforzada pausa los programas desconocidos mientras los analiza.</li>
+      <li>La protección web corta sitios peligrosos conocidos. Una estafa recién creada, o alojada dentro de un sitio legítimo, puede cargar.</li>
+      <li>La memoria de programas da por bueno lo que encuentra el primer día.</li>
       <li>Aún no se ha medido con malware real, así que no hay un porcentaje de detección.</li>
       <li>Para ver los programas de administrador y los que duran un instante hay que activar la protección reforzada, que pide permiso una vez.</li>
       <li>Sin la protección reforzada, un programa que lee tus contraseñas del navegador en un instante puede pasar sin aviso, y no se ve quién lee el teclado.</li>
+      <li>No lo detecta todo. En nuestra última medición con 412 técnicas de ataque públicas de <a href="https://github.com/redcanaryco/atomic-red-team">Atomic Red Team</a>, avisó de 270 (66 %), sin ninguna falsa alarma. Es una prueba nuestra, no la de un laboratorio independiente, así que no sirve para compararla con otros antivirus.</li>
       <li>Si un archivo lleva contraseña, prueba las más habituales. Si no es ninguna, te la pide: sin ella no puede ver qué hay dentro.</li>
       <li>No impide ataques sin clic como Pegasus. El modo búnker se lo pone más difícil, sin garantías. En Android reconoce servidores y rastros ya publicados: un espía nuevo puede pasar sin aviso.</li>
       <li>La versión de Android se prueba en un emulador, no en cada modelo de teléfono.</li>
@@ -65,7 +69,8 @@
       <div class="intro"><h2>Qué sale de tu equipo</h2><p>No hay cuenta, anuncios ni estadísticas de uso. Estas son todas las conexiones.</p></div>
       <dl class="data">
         <div><dt>Tus ficheros</dt><dd>Nunca se envían, ni tampoco su contenido.</dd></div>
-        <div><dt>Firmas y versiones</dt><dd>Se descargan de GitHub y, si añades una clave, de MalwareBazaar.</dd></div>
+        <div><dt>Firmas y versiones</dt><dd>Se descargan de GitHub; con ClamAV, también de sus servidores, y, si añades tu clave, de MalwareBazaar y ThreatFox.</dd></div>
+        <div><dt>Protección web</dt><dd>Si está encendida, <a href="https://quad9.net/privacy/policy/">Quad9</a> recibe el nombre de los sitios que se abren, en lugar de tu proveedor de Internet. No recibe qué páginas ves ni lo que escribes.</dd></div>
         <div><dt>Paquetes de programación</dt><dd>Si un análisis en Windows señala un fichero de un paquete de npm o Go, pregunta a su registro y a <a href="https://osv.dev/">OSV</a> por el nombre y la versión de ese paquete, para saber si es el original. No envía el fichero ni tus rutas.</dd></div>
         <div><dt>Android</dt><dd>Solo descarga la lista de amenazas. No envía la lista de tus aplicaciones.</dd></div>
         <div><dt>Sin Internet</dt><dd>Con la opción <code>--offline</code> en Windows, no busca firmas ni comprueba paquetes.</dd></div>
@@ -79,7 +84,7 @@
     <div><span class="brand"><img src="logo.svg" alt="" width="28" height="28">Rusticida</span><p>Antimalware gratuito para Windows y Android. Úsalo junto a Microsoft Defender y Play Protect.</p></div>
     <nav aria-label="Producto"><b>Producto</b><a href="windows.html">Windows</a><a href="android.html">Android</a><a href="espias.html">Contra espías</a><a href="descargar.html">Descargar</a></nav>
     <nav aria-label="Información"><b>Información</b><a href="comparar.html">Comparar</a><a href="limites.html" aria-current="page">Límites</a><a href="limites.html#privacidad">Privacidad</a><a href="android/licencias.txt">Licencias</a></nav>
-    <nav aria-label="Ayuda"><b>Ayuda</b><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a><a href="https://www.paypal.com/paypalme/ulopez293/100MXN">Donar con PayPal</a></nav>
+    <nav aria-label="Ayuda"><b>Ayuda</b><a href="ayuda.html">Paso a paso</a><a href="https://github.com/ulopez293/rusticida/issues">Preguntar en GitHub</a><a href="https://github.com/ulopez293/rusticida/releases">Versiones</a><a href="https://www.paypal.com/paypalme/ulopez293/100MXN">Donar con PayPal</a></nav>
   </div>
 </footer>
 <script src="demo.js"></script>
