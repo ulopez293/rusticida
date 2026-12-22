@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#0c1413">
+<meta name="theme-color" content="#b23a08">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -40,20 +40,17 @@
   <div class="hero">
     <div class="wrap">
       <div class="pitch">
-        <h1>Un antimalware que te dice por qué</h1>
-        <p>Analiza tu equipo, te enseña qué ha encontrado en cada fichero y cuánto pesa cada indicio. Para Windows y Android.</p>
+        <h1>El gusano que se come al malware</h1>
+        <p>Rusticida vigila tu PC y tu teléfono, para lo peligroso y te explica por qué, sin tecnicismos.</p>
         <div class="get">
           <a class="button" id="exe" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.exe">Descargar para Windows</a>
           <a class="button second" id="apk" href="https://github.com/ulopez293/rusticida/releases/latest/download/Rusticida.apk">Descargar para Android</a>
           <button class="button" id="share" type="button" hidden>Enviar el enlace a tu PC</button>
         </div>
-        <p id="get-note">Beta gratuita, 25 MB. Probada en Windows 11 de 64 bits. <a href="descargar.html">Cómo instalarla</a></p>
-      </div>
-      <div class="shots">
-        <img class="pc" src="ventana.png" width="1080" height="720" alt="Panel de Rusticida en Windows con el mensaje Estás protegido, el último análisis, la cuarentena y la actividad reciente.">
-        <img class="movil" src="android.png" width="720" height="1260" alt="Rusticida en Android marca como peligrosa una aplicación que se hace llamar Actualización del sistema y explica los motivos.">
+        <p id="get-note">Beta gratuita, 34 MB. Probada en Windows 11 de 64 bits. <a href="descargar.html">Cómo instalarla</a></p>
       </div>
     </div>
+    <img class="worm" src="gusano.svg" alt="">
   </div>
 
   <ul class="wrap facts">
@@ -62,6 +59,52 @@
     <li><b>Tus ficheros no salen</b> Nunca se suben. <a href="limites.html#privacidad">Qué sale de tu equipo</a></li>
     <li><b>Actualizaciones firmadas</b> En Windows se instalan solas y rechaza las que no son auténticas.</li>
   </ul>
+
+  <section class="look">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Una pantalla y sabes si estás bien</h2>
+        <p>Verde, estás protegido. Si algo pide tu atención, sale primero y con lo que tienes que hacer.</p>
+      </div>
+      <div class="shots">
+        <img class="pc" src="ventana.png" width="1080" height="720" alt="Rusticida en Windows con el mensaje Estás protegido y los últimos avisos.">
+        <img class="movil" src="android.png" width="720" height="1260" alt="Rusticida en Android marca como peligrosa una aplicación que se hace llamar Actualización del sistema y explica los motivos.">
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="wrap">
+      <p class="big"><b>339</b> de 408</p>
+      <div>
+        <h2>ataques vistos en nuestra última prueba</h2>
+        <div class="meter" role="img" aria-label="83 por ciento vistos, 17 por ciento no vistos"><i style="width:83%"></i></div>
+        <p>Lanzamos en un Windows aislado los ataques de Atomic Red Team, una colección pública. Rusticida vio el 83 % y se le escaparon 69; con ellos preparamos las próximas versiones. Es una prueba nuestra, del 21 de diciembre de 2026, no de un laboratorio independiente. <a href="limites.html">Lo que no hace</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="nuevo" class="wrap">
+    <div class="intro">
+      <h2>Lo nuevo</h2>
+      <p>En Windows llega solo, con las actualizaciones automáticas. En Android, la app te avisa cuando hay versión nueva.</p>
+    </div>
+    <h3 class="where">En Windows</h3>
+    <ul class="news">
+      <li><b>Mira una foto o un PDF sin peligro</b><p>Lo abre un proceso encerrado, sin Internet y sin acceso a tus ficheros. A tu pantalla solo llega el dibujo.</p></li>
+      <li><b>Una app más sencilla</b><p>Cinco secciones en lugar de una lista larga, y los avisos que piden algo de ti, siempre primero.</p></li>
+      <li><b>Una IA que ve más</b><p>Entrenada con 730 mil programas: reconoce más malware nuevo con las mismas falsas alarmas.</p></li>
+      <li><b>Oye a quien llama a casa</b><p>Detecta datos escondidos en búsquedas de Internet, nombres de servidor inventados al azar y llamadas siempre al mismo ritmo.</p></li>
+      <li><b>Busca lo que se esconde</b><p>Compara los programas que enseña Windows con los que de verdad contestan, y avisa si alguien cambia las ayudas de la pantalla de inicio.</p></li>
+      <li><b>Menos falsas alarmas</b><p>Los programas hechos con .NET ya no parecen alterados, y un emoji en una orden no convierte a nadie en sospechoso.</p></li>
+    </ul>
+    <h3 class="where">En Android</h3>
+    <ul class="news">
+      <li><b>Entra en tu banco con cuidado</b><p>Antes de abrirlo comprueba si alguien podría ver tu pantalla. En modo búnker, además, pone en pausa las demás aplicaciones.</p></li>
+      <li><b>Encierra a WhatsApp</b><p>El modo búnker puede quitarle el micrófono, la cámara y tus archivos. Quien entre por ahí no podrá escucharte ni verte.</p></li>
+      <li><b>Avisa de Wi-Fi falsas</b><p>Si una red que conoces aparece desde otro aparato o con menos protección, te lo dice aunque la app esté cerrada.</p></li>
+    </ul>
+  </section>
 
   <section id="prueba" class="wrap">
     <div class="intro">
@@ -105,7 +148,7 @@
     </div>
   </section>
   <section class="wrap closing">
-    <h2>Pruébala gratis</h2>
+    <h2>Suéltalo en tu equipo</h2>
     <p>Sin cuenta, sin tarjeta y sin permisos de administrador.</p>
     <div class="get"><a class="button" href="descargar.html">Descargar Rusticida</a></div>
   </section>
