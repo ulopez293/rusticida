@@ -1,7 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rusticida">
-  <mask id="r">
-    <path fill="#fff" d="M0 0h64v64H0z"/>
-    <path fill="none" stroke="#000" stroke-width="7" stroke-linejoin="round" d="M23 47V19h11a8.5 8.5 0 0 1 0 17H23M34 36l21 25"/>
-  </mask>
-  <path mask="url(#r)" fill="#d2551c" d="M32 2 58 11v20c0 15-11 26-26 31C17 57 6 46 6 31V11z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Rusticida">
+  <defs>
+    <linearGradient id="oxido" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb47a"/>
+      <stop offset=".45" stop-color="#e05a1a"/>
+      <stop offset="1" stop-color="#7f2406"/>
+    </linearGradient>
+    <mask id="cortes">
+      <rect width="128" height="128" fill="#fff"/>
+      <!-- La R calada; su pata es una garra que rompe el escudo -->
+      <path fill="none" stroke="#000" stroke-width="11" stroke-linejoin="miter" stroke-linecap="square"
+            d="M47 95V35h21a16 16 0 0 1 0 32H47"/>
+      <path fill="#000" d="M59 67h14l38 54-13 4z"/>
+      <!-- Aristas entre facetas, de borde a borde -->
+      <g stroke="#000" stroke-width="1.8" fill="none" stroke-linejoin="round">
+        <path d="M12 20 41 29 64 4 87 29 116 20"/>
+        <path d="M41 29 14 62 41 101"/>
+        <path d="M87 29 114 62 92 98"/>
+        <path d="M41 101 64 124"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#cortes)">
+    <path fill="url(#oxido)" d="M64 4 116 20 114 62C111 92 92 112 64 124 36 112 17 92 14 62L12 20z"/>
+    <!-- Luz distinta en cada faceta -->
+    <path fill="#fff" opacity=".22" d="M12 20 41 29 64 4z"/>
+    <path fill="#fff" opacity=".12" d="M64 4 87 29 116 20z"/>
+    <path fill="#fff" opacity=".08" d="M12 20 41 29 14 62z"/>
+    <path fill="#000" opacity=".10" d="M116 20 87 29 114 62z"/>
+    <path fill="#000" opacity=".16" d="M114 62 92 98 64 124C92 112 111 92 114 62z"/>
+    <path fill="#fff" opacity=".05" d="M14 62 41 101 64 124C36 112 17 92 14 62z"/>
+  </g>
 </svg>
